@@ -124,6 +124,12 @@
   object-fit: cover;
 }
 
+/* 第 2 張（慶功宴）是直的照片，裁成橫的時預設會切掉上面的人頭，
+   改成從照片上方開始取景 */
+.postcard:nth-child(2) .postcard-photo img {
+  object-position: center 30%;
+}
+
 /* 還沒有照片時的淺綠方塊 */
 .photo-placeholder {
   display: grid;
