@@ -21,6 +21,7 @@
   <!-- 元件：在 partial 之後、main.js 之前載入，partial 裡的佔位標籤才會被換掉 -->
   <script src="js/components/postmark.js" defer></script>
   <script src="js/components/icon-github.js" defer></script>
+  <script src="js/components/envelope.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/team.js" defer></script>
 </head>
@@ -155,13 +156,8 @@
         <li class="letter" id="member-1">
           <!-- 桌機才出現：信件旁邊空位飄著的小插圖 -->
           <span class="deco letter-deco deco-heart material-symbols-outlined" aria-hidden="true">favorite</span>
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/cabbage.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/cabbage.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
@@ -181,13 +177,8 @@
         </li>
 
         <li class="letter" id="member-2">
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/apple.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/apple.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
@@ -207,13 +198,8 @@
         </li>
 
         <li class="letter" id="member-3">
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/fish.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/fish.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
@@ -235,13 +221,8 @@
         <li class="letter" id="member-4">
           <!-- 桌機才出現：信件旁邊空位飄著的小插圖 -->
           <span class="deco letter-deco deco-flower material-symbols-outlined" aria-hidden="true">local_florist</span>
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/orange.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/orange.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
@@ -265,13 +246,8 @@
         <li class="letter" id="member-5">
           <!-- 桌機才出現：信件旁邊空位飄著的小插圖 -->
           <span class="deco letter-deco deco-mail material-symbols-outlined" aria-hidden="true">mail</span>
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/tomato.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/tomato.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
@@ -292,13 +268,8 @@
         </li>
 
         <li class="letter" id="member-6">
-          <!-- 信封：純裝飾 -->
-          <div class="letter-envelope" aria-hidden="true">
-            <span class="letter-back"></span>
-            <span class="letter-flap"></span>
-            <span class="letter-front"></span>
-            <img class="letter-seal" src="images/fried-egg.png" width="512" height="512" alt="">
-          </div>
+          <!-- 信封：純裝飾，元件在 js/components/envelope.js；data-seal 是蔬果郵戳 -->
+          <div class="letter-envelope" data-component="envelope" data-seal="images/fried-egg.png"></div>
 
           <!-- 組員卡片 -->
           <article class="member-card">
