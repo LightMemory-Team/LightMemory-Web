@@ -20,8 +20,8 @@
 
         <!-- 信紙 -->
         <div class="footer-panel">
-          <!-- 左上：郵戳（圓形日戳加右邊的波浪銷印線，用 SVG 濾鏡做出墨水不均的效果） -->
-          <a class="footer-postmark" href="index.html" aria-label="A04 畢業專題 2026，回到專題簡介">
+          <!-- 左上：郵戳（圓形日戳加右邊的波浪銷印線，用 SVG 濾鏡做出墨水不均的效果）；點一下會噴出蔬果 -->
+          <button class="footer-postmark" type="button" aria-label="A04 畢業專題 2026 郵戳，點一下會噴出蔬果">
             <svg class="postmark-svg" viewBox="0 0 204 120" aria-hidden="true" focusable="false">
               <defs>
                 <filter id="postmark-ink" x="-5%" y="-5%" width="110%" height="110%">
@@ -55,7 +55,7 @@
                 </g>
               </g>
             </svg>
-          </a>
+          </button>
 
           <!-- 郵戳下方：資訊膠囊 -->
           <div class="footer-meta">
@@ -83,7 +83,9 @@
                 <span class="credit-popup" aria-hidden="true"></span>
               </span>
             </span>
-            <span class="credit-team">罩亮你的心</span>
+            <span class="credit-team">
+              <img class="team-icon" src="images/light.png" width="22" height="22" alt="">罩亮你的心
+            </span>
           </p>
         </div>
 
@@ -91,8 +93,10 @@
       </div>
 
       <p class="footer-copy">
-        © 2026 A04 憶智防線 LightMemory<br>
-        背景畫作：梵谷《麥田與柏樹》（1889），<a href="https://www.metmuseum.org/art/collection/search/436535" target="_blank" rel="noreferrer">大都會藝術博物館</a>開放資料
+        © 2026 A04 憶智防線 LightMemory powered by 罩亮你的心<br>
+        background image：梵谷《麥田與柏樹》（1889），<a href="https://www.metmuseum.org/art/collection/search/436535" target="_blank" rel="noreferrer">大都會藝術博物館</a>開放資料<br>
+        <!-- Flaticon 免費圖示規定要註明作者與出處 -->
+        icons：<span lang="en">Magnific、Darius Dan、justicon</span>／<a href="https://www.flaticon.com" target="_blank" rel="noreferrer" lang="en">Flaticon</a>
       </p>
     </footer>
   `;
