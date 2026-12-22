@@ -41,6 +41,8 @@
   --board-grain: rgb(120 75 30 / 0.16); /* 木板：木紋線 */
   --board-edge: #94663a;      /* 木板：前面的厚度 */
   --board-shadow: rgb(70 40 10 / 0.3);  /* 蔬果落在木板上的影子 */
+  --dot: rgb(46 99 66 / 0.13);          /* 組員介紹頁：信紙點點 */
+  --gingham: rgb(127 176 143 / 0.14);   /* 組員介紹頁：野餐格紋布的綠色條紋 */
 
   /* 間距：只用這幾個值 */
   --space-1: 8px;
@@ -1112,7 +1114,12 @@ a.footer-pill:hover {
 
 /* ---------- 組員介紹：每人一封信 ---------- */
 .members {
-  padding: var(--space-3) var(--space-2) 0;
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  /* 野餐格紋布：直條和橫條各一層，交叉的地方顏色比較深，就是格紋 */
+  background:
+    linear-gradient(90deg, var(--gingham) 50%, transparent 50%) 0 0 / 40px 40px,
+    linear-gradient(var(--gingham) 50%, transparent 50%) 0 0 / 40px 40px,
+    var(--bg);
   /* 卡片歪斜時不要撐出左右捲動 */
   overflow-x: clip;
   /* 點「往下認識組員」跳過來時，不要被 sticky header 擋住 */
@@ -1141,6 +1148,108 @@ a.footer-pill:hover {
   from {
     opacity: 0;
     transform: translateY(24px);
+  }
+}
+
+/* ---------- 組員介紹頁的背景 ---------- */
+/* 整頁：米白底上很淡的綠色小點點，像手帳的點點信紙 */
+.page-team {
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 2px);
+  background-size: 22px 22px;
+}
+
+/* 飄著的小插圖：慢慢上下浮動，純裝飾、點不到。
+   開啟「減少動態效果」時，檔案最後的規則會讓它們停住 */
+.deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  animation: deco-float 6s ease-in-out infinite;
+}
+
+@keyframes deco-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.postcards {
+  position: relative;
+}
+
+/* 標題左邊的紅蘿蔔、右邊的紙飛機 */
+.deco-carrot {
+  top: var(--space-4);
+  left: var(--space-2);
+  width: 40px;
+  height: 40px;
+  rotate: -18deg;
+}
+
+.deco-plane {
+  top: var(--space-5);
+  right: var(--space-2);
+  color: var(--green-soft);
+  font-size: 2.25rem;
+  rotate: -20deg;
+  animation-delay: -2s;
+}
+
+/* 信件旁邊的小插圖：手機和平板沒有空位，先不出現 */
+.letter-deco {
+  display: none;
+  top: 120px;
+  font-size: 3.5rem;
+}
+
+.deco-heart {
+  color: var(--airmail-amber);
+  rotate: 12deg;
+  animation-delay: -1s;
+}
+
+.deco-flower {
+  color: var(--green-soft);
+  rotate: -10deg;
+  animation-delay: -3s;
+}
+
+.deco-mail {
+  color: var(--green-soft);
+  rotate: 8deg;
+  animation-delay: -4.5s;
+}
+
+@media (min-width: 1024px) {
+  .deco-carrot {
+    top: var(--space-5);
+    left: calc(50% - 320px);
+    width: 72px;
+    height: 72px;
+  }
+
+  .deco-plane {
+    top: var(--space-5);
+    right: calc(50% - 320px);
+    font-size: 3.5rem;
+  }
+
+  /* 單數信靠左，插圖放在右邊的空位；雙數信相反 */
+  .letter-deco {
+    display: block;
+  }
+
+  .letter:nth-child(odd) .letter-deco {
+    left: calc(100% + 120px);
+  }
+
+  .letter:nth-child(even) .letter-deco {
+    right: calc(100% + 120px);
   }
 }
 
@@ -1275,8 +1384,9 @@ a.footer-pill:hover {
   transform: rotate(var(--tilt));
   /* 從菜籃目錄跳過來時，不要被 sticky header 擋住 */
   scroll-margin-top: calc(65px + var(--space-3));
-  /* 只裁掉下緣：卡片收進信封時，超出信封底部的部分不要露出來 */
-  clip-path: inset(-80px -80px 0 -80px);
+  /* 只裁掉下緣：卡片收進信封時，超出信封底部的部分不要露出來；
+     左右放很寬，旁邊的小插圖才不會被裁掉 */
+  clip-path: inset(-80px -100vw 0 -100vw);
 }
 
 /* 組員卡片（信紙）：版面照 App 動態牆貼文，外框跟明信片一樣是航空信斜條紋 */
