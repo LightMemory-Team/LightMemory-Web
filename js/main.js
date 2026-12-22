@@ -372,3 +372,138 @@ if (backToTop) {
     }
   });
 }
+
+// -----------------------------------------
+// 全站：慣性滾動＋滾動吸附（只在用滑鼠或觸控板的電腦上）
+// 轉滾輪時畫面不直接跳過去，而是慢慢追上目標位置，停下來時帶一點慣性。
+// 捲到 footer：只有「往下」會吸附。往下的一次滑動經過信件時會先停在「信件置中」，
+// 再滑一次才到底看畫作；每次往下經過都會停。往下停手時靠近信件或最底部，就吸過去
+// （剛離開的那個停靠點除外）。往上捲時完全不吸附，照常回到上方內容。
+// 手機、平板保留系統原生的慣性；開了「減少動態效果」時不啟用。
+// 這兩種情況改用 css/style.css 裡的 scroll-snap 吸附。
+// -----------------------------------------
+if (hasMouse && !reduceMotion) {
+  const root = document.documentElement;
+  const siteHeader = document.querySelector('.site-header');
+  const ease = 0.1;        // 每個畫面追上剩下距離的比例，越小越滑
+  const snapRange = 0.25;  // 停手時離停靠點多近（畫面高度的比例）才吸過去
+  const gestureGap = 180;  // 多久沒有滾輪事件，就當作這次滑動結束（毫秒）
+
+  let current = window.scrollY;
+  let target = current;
+  let isAnimating = false;
+  let lastTime = 0;
+  let gestureStart = null;
+  let gestureDirection = 0;  // 這次滑動的方向：1 往下、-1 往上
+  let gestureTimer = 0;
+
+  // JS 接手後，關掉 CSS 的吸附，兩邊才不會互搶
+  root.classList.add('has-smooth-scroll');
+
+  const maxScroll = () => root.scrollHeight - window.innerHeight;
+  const clampScroll = (y) => Math.min(maxScroll(), Math.max(0, y));
+
+  // 信件在畫面正中央（扣掉 header）時的捲動位置
+  const letterPoint = () => {
+    if (!envelope) return null;
+    const rect = envelope.getBoundingClientRect();
+    const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+    const viewCenter = headerHeight + (window.innerHeight - headerHeight) / 2;
+    return clampScroll(rect.top + window.scrollY + rect.height / 2 - viewCenter);
+  };
+
+  const step = (time) => {
+    if (!isAnimating) return;
+    // 用經過的時間計算，60Hz 和 120Hz 的螢幕追得一樣快
+    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16.7;
+    lastTime = time;
+    target = clampScroll(target);
+    current += (target - current) * (1 - Math.pow(1 - ease, elapsed / 16.7));
+    if (Math.abs(target - current) < 0.5) {
+      current = target;
+      isAnimating = false;
+    }
+    window.scrollTo(0, current);
+    if (isAnimating) window.requestAnimationFrame(step);
+  };
+
+  const animate = () => {
+    if (isAnimating) return;
+    isAnimating = true;
+    lastTime = 0;
+    window.requestAnimationFrame(step);
+  };
+
+  // 停手後：往下捲的話，靠近信件或最底部就吸過去；往上捲不吸。
+  // 這次滑動是從某個停靠點出發的，就不吸回那裡，才不會像被卡住拉回去
+  const settle = () => {
+    const start = gestureStart;
+    gestureStart = null;
+    if (start === null || target <= start) return;
+    const range = window.innerHeight * snapRange;
+    let nearest = null;
+    [letterPoint(), maxScroll()].forEach((point) => {
+      if (point === null || Math.abs(point - target) > range) return;
+      if (Math.abs(point - start) <= 4) return;
+      if (nearest === null || Math.abs(point - target) < Math.abs(nearest - target)) nearest = point;
+    });
+    if (nearest !== null && nearest !== target) {
+      target = nearest;
+      animate();
+    }
+  };
+
+  // 滾輪停在自己可以捲動的區塊上（例如很長的清單）時，交給瀏覽器捲那個區塊
+  const canScrollInside = (element, deltaY) => {
+    for (let node = element; node && node !== document.body && node !== root; node = node.parentElement) {
+      if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY)) continue;
+      const canGoDown = node.scrollTop + node.clientHeight < node.scrollHeight - 1;
+      if (deltaY > 0 ? canGoDown : node.scrollTop > 0) return true;
+    }
+    return false;
+  };
+
+  window.addEventListener('wheel', (event) => {
+    // 縮放（Ctrl＋滾輪、觸控板捏合）和橫向滑動，照瀏覽器原本的做法
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.target instanceof Element && canScrollInside(event.target, event.deltaY)) return;
+
+    event.preventDefault();
+    let delta = event.deltaY;
+    if (event.deltaMode === 1) delta *= 16;                  // 以「行」為單位的滑鼠
+    else if (event.deltaMode === 2) delta *= window.innerHeight; // 以「頁」為單位
+
+    // 剛用鍵盤或捲軸捲過，從目前的位置開始算
+    if (!isAnimating) current = target = window.scrollY;
+    // 觸控板的慣性還沒停就反方向滑，也要當成新的一次滑動，
+    // 不然會沿用上一次（反方向）的起點，經過信件時不會停
+    const direction = Math.sign(delta);
+    if (gestureStart === null || (direction !== 0 && direction !== gestureDirection)) {
+      gestureStart = target;
+      gestureDirection = direction;
+    }
+    target = clampScroll(target + delta);
+
+    // 往下經過信件時先停住，同一次滑動不會直接衝到最底；往上不擋。
+    // 從信件出發的那次滑動不會被擋，所以每次往下經過都會停、停完可以繼續
+    const point = letterPoint();
+    if (point !== null && gestureStart < point - 4 && target > point) target = point;
+
+    window.clearTimeout(gestureTimer);
+    gestureTimer = window.setTimeout(settle, gestureGap);
+    animate();
+  }, { passive: false });
+
+  // 按鍵盤、點滑鼠（例如「回到頂端」按鈕、拖捲軸）時，停下慣性，交給瀏覽器
+  const stopInertia = () => {
+    isAnimating = false;
+    current = target = window.scrollY;
+  };
+  window.addEventListener('keydown', stopInertia);
+  window.addEventListener('pointerdown', stopInertia);
+
+  // 用其他方式捲動後，記下新的位置
+  window.addEventListener('scroll', () => {
+    if (!isAnimating) current = target = window.scrollY;
+  }, { passive: true });
+}

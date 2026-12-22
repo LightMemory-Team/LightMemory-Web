@@ -17,6 +17,7 @@
   --amber-text: #8a4b0f;  /* 暖橘底上的文字 */
   --gold: #ffb300;        /* 只用在勳章等圖示，不放文字 */
   --bg-clear: rgb(247 246 241 / 0); /* 透明的頁面底色，給漸層用 */
+  --header-height: 65px; /* header 的高度，捲動定位時要扣掉 */
   --header-bg: rgb(247 246 241 / 0.88); /* header 半透明米白，捲動時透出底下內容 */
   --envelope-inside: #cdb38a; /* footer 信封：內側（最深） */
   --envelope-flap: #dbc39c;   /* footer 信封：打開的封蓋 */
@@ -428,6 +429,20 @@ a {
    Footer（版面參考 glossar.app）
    ========================================= */
 
+/* 捲動停靠點：捲到 footer 附近時，先讓信件停在畫面中央，再往下才是畫作。
+   用 proximity（靠近才吸附），頁面其他地方照常自由捲動。
+   這是手機、平板與「減少動態效果」時用的；電腦上改由 JS 的慣性滾動處理。
+   scroll-padding-top 扣掉固定在上方的 header，置中才準。 */
+html {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--header-height);
+}
+
+/* 電腦上由 js/main.js 的慣性滾動負責吸附，關掉 CSS 的，兩邊才不會互搶 */
+html.has-smooth-scroll {
+  scroll-snap-type: none;
+}
+
 /* 讓 footer 在內容很少時也貼在畫面最下方 */
 body {
   display: flex;
@@ -441,8 +456,10 @@ main {
 
 /* 底部留出一段高度，讓背景畫作從面板下方露出來 */
 .site-footer {
+  scroll-snap-align: end; /* 停靠點二：捲到最底，看完整幅畫 */
   position: relative;
-  overflow: hidden;
+  /* 用 clip 不用 hidden：hidden 會讓 footer 變成自己的捲動容器，信件的停靠點就失效 */
+  overflow: clip;
   margin-top: var(--space-6);
   padding: 0 12px clamp(200px, 36vw, 520px);
 }
@@ -479,6 +496,9 @@ main {
    --flap 是封蓋的高度，--pocket 是前面口袋蓋住信紙底部的高度，
    --peek 是信紙收在信封裡時露出口袋的高度 */
 .footer-envelope {
+  /* 停靠點一：信件置中；always 讓快速滑動也會先停在這裡 */
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
   --flap: 64px;
   --pocket: 72px;
   --peek: 48px;
