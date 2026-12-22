@@ -18,6 +18,9 @@
   <!-- header／footer partial 要在 main.js 之前載入 -->
   <script src="js/partials/header.js" defer></script>
   <script src="js/partials/footer.js" defer></script>
+  <!-- 元件：在 partial 之後、main.js 之前載入，partial 裡的佔位標籤才會被換掉 -->
+  <script src="js/components/postmark.js" defer></script>
+  <script src="js/components/icon-github.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/team.js" defer></script>
 </head>
@@ -36,48 +39,6 @@
   </div>
 
   <main id="main">
-    <!-- 頁面共用的 SVG 圖形：明信片郵戳、GitHub 圖示。
-         footer 也有郵戳，id 已改名，避免同一頁重複 -->
-    <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="postcard-ink" x="-5%" y="-5%" width="110%" height="110%">
-          <!-- 邊緣抖動：讓線條像蓋在紙上 -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="grain"></feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
-          <!-- 墨色深淺：有些地方墨水沾得比較少 -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="8" result="blot"></feTurbulence>
-          <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.3" result="inkAlpha"></feColorMatrix>
-          <feComposite in="rough" in2="inkAlpha" operator="in"></feComposite>
-        </filter>
-        <path id="postcard-ring" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"></path>
-      </defs>
-
-      <!-- 郵戳：跟 footer 同一個設計（圓形日戳＋右邊波浪線） -->
-      <symbol id="postcard-postmark" viewBox="0 0 204 120">
-        <g filter="url(#postcard-ink)" font-weight="700">
-          <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"></circle>
-          <circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
-          <text fill="currentColor" font-size="9" letter-spacing="0.5">
-            <textPath href="#postcard-ring" textLength="270" lengthAdjust="spacing">憶智防線・LIGHTMEMORY・罩亮你的心・</textPath>
-          </text>
-          <text x="60" y="45" text-anchor="middle" fill="currentColor" font-size="9">畢業專題</text>
-          <text x="60" y="68" text-anchor="middle" fill="currentColor" font-size="22" letter-spacing="1">A04</text>
-          <text x="60" y="83" text-anchor="middle" fill="currentColor" font-size="9">2026.12</text>
-          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <path d="M122 34q9.5-7 19 0t19 0t19 0t19 0"></path>
-            <path d="M122 52q9.5-7 19 0t19 0t19 0t19 0"></path>
-            <path d="M122 70q9.5-7 19 0t19 0t19 0t19 0"></path>
-            <path d="M122 88q9.5-7 19 0t19 0t19 0t19 0"></path>
-          </g>
-        </g>
-      </symbol>
-
-      <!-- GitHub 標誌 -->
-      <symbol id="icon-github" viewBox="0 0 16 16">
-        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
-      </symbol>
-    </svg>
-
     <!-- 第一個畫面：專題回憶明信片，點一下疊上下一張 -->
     <section class="postcards" aria-labelledby="page-title">
       <!-- 標題兩側飄著的小插圖：純裝飾 -->
@@ -102,7 +63,7 @@
                   <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
                 </span>
                 <span class="postcard-caption">我們去康全當志工啦！</span>
-                <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+                <span class="postcard-postmark" data-component="postmark"></span>
               </figcaption>
             </figure>
           </li>
@@ -117,7 +78,7 @@
                   <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
                 </span>
                 <span class="postcard-caption">慶功宴！</span>
-                <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+                <span class="postcard-postmark" data-component="postmark"></span>
               </figcaption>
             </figure>
           </li>
@@ -132,7 +93,7 @@
                   <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
                 </span>
                 <span class="postcard-caption">我們得專題第二名啦！</span>
-                <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+                <span class="postcard-postmark" data-component="postmark"></span>
               </figcaption>
             </figure>
           </li>
@@ -214,7 +175,7 @@
             <h3 class="member-intro">我是黃詩雅，主要負責憶智防線的後端開發，希望透過科技為長者帶來幫助。</h3>
             <p class="member-note">在「憶智防線」的專題製作過程中，我主要負責後端程式開發、前後端對接及部分遊戲功能實作。從一開始的需求分析，到後續的程式撰寫、前後端整合與功能測試，過程中遇到了不少技術上的挑戰，也逐漸培養出獨立思考及解決問題的能力。透過團隊分工與反覆討論，我更加了解溝通與合作的重要性。這次專題不僅讓我將課堂所學運用於實際開發，也讓我體會到資訊科技結合高齡照護的價值，期望未來能持續精進自身技術，開發更貼近使用者需求的資訊系統。</p>
             <a class="chip chip-link" href="https://github.com/shiiyyh" aria-label="黃詩雅的 GitHub：shiiyyh">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>shiiyyh
+              <span class="chip-icon" data-component="icon-github"></span>shiiyyh
             </a>
           </article>
         </li>
@@ -240,7 +201,7 @@
             <h3 class="member-intro">負責前端開發、專題文件與競賽報告，專長是找AI好朋友求助。</h3>
             <p class="member-note">這一年做專題經歷了不少波折，每個階段都有不同的挑戰。對我來說，最困難的除了技術外，其實是團隊之間的協調與溝通。六個人的課表、工作和能投入的時間都不同，如何在有限的時間內分配工作、安排進度，又不讓專題變成彼此的負擔，是很需要拿捏的事情。這也讓我體會到，資管不只有資訊技術，如何運用有限的資源、管理時程並讓團隊朝同一個目標前進，同樣重要。很慶幸最後大家都堅持了下來，也一起交出了一份不錯的成果。</p>
             <a class="chip chip-link" href="https://github.com/shhhwen" aria-label="吳世雯的 GitHub：shhhwen">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>shhhwen
+              <span class="chip-icon" data-component="icon-github"></span>shhhwen
             </a>
           </article>
         </li>
@@ -266,7 +227,7 @@
             <h3 class="member-intro">負責前端開發，希望做出讓長者好上手的介面。</h3>
             <p class="member-note">「憶智防線」專題是我第一次完整做完一個專案，從構想到做出 App，每一步都不容易。前端由我和另外兩位組員一起開發，我主要負責首頁、動態牆與成就點數等頁面，從原本不熟悉 Flutter 到慢慢把功能做出來。一開始我們用年輕人的角度想長者需要什麼，後來到長照機構擔任志工，實際和長者相處，才發現很多想法跟他們的需求有落差，也修改了不少設計。這讓我學到，做系統不能只想自己覺得好用，更要先了解使用者真正的需要。</p>
             <a class="chip chip-link" href="https://github.com/yun200522" aria-label="蔡欣紜的 GitHub：yun200522">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>yun200522
+              <span class="chip-icon" data-component="icon-github"></span>yun200522
             </a>
           </article>
         </li>
@@ -296,7 +257,7 @@
             <p class="member-note">過程中最大的挑戰是和組員的協作。六個人就有六種做法，時程與範圍也需要配合現實狀況調整，所以「說」就變得很重要。大家都是很溫柔的人，但骨子裡也都很有韌性！最後在所有人的努力下，總算磨出了一條路。</p>
             <p class="member-note">雖然是辛苦的一年，但我們都撐下來了！希望這份成果能成為大家的助力。</p>
             <a class="chip chip-link" href="https://github.com/vevila-o" aria-label="蔡曉慧的 GitHub：vevila-o">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>vevila-o
+              <span class="chip-icon" data-component="icon-github"></span>vevila-o
             </a>
           </article>
         </li>
@@ -325,7 +286,7 @@
             <p class="member-note">【待補：組員 5 專題參與心得】</p>
             <!-- 【待補：組員 5 的 GitHub 名稱】把 href 的 # 換成 https://github.com/名稱 -->
             <a class="chip chip-link" href="#">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>【待補：GitHub 名稱】
+              <span class="chip-icon" data-component="icon-github"></span>【待補：GitHub 名稱】
             </a>
           </article>
         </li>
@@ -352,7 +313,7 @@
             <p class="member-note">【待補：組員 6 專題參與心得】</p>
             <!-- 【待補：組員 6 的 GitHub 名稱】把 href 的 # 換成 https://github.com/名稱 -->
             <a class="chip chip-link" href="#">
-              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>【待補：GitHub 名稱】
+              <span class="chip-icon" data-component="icon-github"></span>【待補：GitHub 名稱】
             </a>
           </article>
         </li>

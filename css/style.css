@@ -81,6 +81,14 @@ a {
   outline-offset: 3px;
 }
 
+/* 元件用的看不見的 SVG 圖形容器（例如郵戳，見 js/components/postmark.js） */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* 只給螢幕閱讀器念的文字 */
 .sr-only {
   position: absolute;
@@ -607,24 +615,6 @@ main {
   width: 100%;
   height: auto;
   overflow: visible;
-}
-
-.postmark-ring-text {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.postmark-label,
-.postmark-date {
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.postmark-code {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 1px;
 }
 
 /* ---------- 製作者與彈出 logo ---------- */
