@@ -252,12 +252,15 @@ if (envelope && !reduceMotion && 'IntersectionObserver' in window
 // （剛離開的那個停靠點除外）。往上捲時完全不吸附，照常回到上方內容。
 // 手機、平板保留系統原生的慣性；開了「減少動態效果」時不啟用。
 // 這兩種情況改用 css/style.css 裡的 scroll-snap 吸附。
+// 各頁可以在自己的 JS 幫元素加上 data-snap，當成額外的停靠點：
+// 元素頂端停在 header 下方，規則跟 footer 信件一樣（往下經過會停、停手時靠近會吸過去）。
 // -----------------------------------------
 if (hasMouse && !reduceMotion) {
   const root = document.documentElement;
   const siteHeader = document.querySelector('.site-header');
   const ease = 0.1;        // 每個畫面追上剩下距離的比例，越小越滑
   const snapRange = 0.25;  // 停手時離停靠點多近（畫面高度的比例）才吸過去
+  const snapGap = 16;      // data-snap 停靠點跟 header 之間留的空隙（px）
   const gestureGap = 180;  // 多久沒有滾輪事件，就當作這次滑動結束（毫秒）
 
   let current = window.scrollY;
@@ -282,6 +285,20 @@ if (hasMouse && !reduceMotion) {
     const viewCenter = headerHeight + (window.innerHeight - headerHeight) / 2;
     return clampScroll(rect.top + window.scrollY + rect.height / 2 - viewCenter);
   };
+
+  // 有 data-snap 的元素：頂端停在 header 下方時的捲動位置。
+  // 每次重新計算，因為頁面高度會變（例如內容展開）；藏起來的元素不算
+  const markedPoints = () => {
+    const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+    return [...document.querySelectorAll('[data-snap]')]
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => clampScroll(
+        element.getBoundingClientRect().top + window.scrollY - headerHeight - snapGap,
+      ));
+  };
+
+  // 所有停靠點：data-snap 的元素、footer 信件
+  const snapPoints = () => [...markedPoints(), letterPoint()].filter((point) => point !== null);
 
   const step = (time) => {
     if (!isAnimating) return;
@@ -313,8 +330,8 @@ if (hasMouse && !reduceMotion) {
     if (start === null || target <= start) return;
     const range = window.innerHeight * snapRange;
     let nearest = null;
-    [letterPoint(), maxScroll()].forEach((point) => {
-      if (point === null || Math.abs(point - target) > range) return;
+    [...snapPoints(), maxScroll()].forEach((point) => {
+      if (Math.abs(point - target) > range) return;
       if (Math.abs(point - start) <= 4) return;
       if (nearest === null || Math.abs(point - target) < Math.abs(nearest - target)) nearest = point;
     });
@@ -355,10 +372,11 @@ if (hasMouse && !reduceMotion) {
     }
     target = clampScroll(target + delta);
 
-    // 往下經過信件時先停住，同一次滑動不會直接衝到最底；往上不擋。
-    // 從信件出發的那次滑動不會被擋，所以每次往下經過都會停、停完可以繼續
-    const point = letterPoint();
-    if (point !== null && gestureStart < point - 4 && target > point) target = point;
+    // 往下經過停靠點時先停住（經過好幾個就停在第一個），同一次滑動不會直接衝到最底；往上不擋。
+    // 從停靠點出發的那次滑動不會被擋，所以每次往下經過都會停、停完可以繼續
+    snapPoints().forEach((point) => {
+      if (gestureStart < point - 4 && target > point) target = point;
+    });
 
     window.clearTimeout(gestureTimer);
     gestureTimer = window.setTimeout(settle, gestureGap);

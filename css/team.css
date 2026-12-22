@@ -935,3 +935,11 @@
     bottom: var(--space-4);
   }
 }
+
+/* 滾動吸附的停靠點（data-snap 由 js/team.js 加上）：
+   手機、平板與「減少動態效果」時用 CSS 吸附，頂端停在 header 下方，再留一點空隙。
+   電腦上由 js/main.js 的慣性滾動處理（那時 CSS 的吸附會關掉） */
+[data-snap] {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--space-2);
+}
