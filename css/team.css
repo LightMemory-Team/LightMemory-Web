@@ -1,0 +1,937 @@
+/* =========================================
+   組員介紹頁（team.html）專用樣式
+   只有 team.html 載入，要放在 css/style.css 之後。
+   共用的顏色、間距、圓角等變數在 style.css 的 :root；
+   這裡的 :root 只放組員頁才用到的變數。
+   「減少動態效果」的設定在 style.css 最後面，對這個檔案一樣有效。
+   ========================================= */
+
+:root {
+  --airmail-amber: #d98b3a;   /* 明信片航空信條紋的暖橘，只當裝飾，不放文字 */
+  /* 航空信斜條紋：明信片與組員卡片的外框共用 */
+  --airmail-stripes: repeating-linear-gradient(
+    -45deg,
+    var(--green) 0 14px,
+    var(--bg) 14px 22px,
+    var(--airmail-amber) 22px 36px,
+    var(--bg) 36px 44px
+  );
+  --letter-inside: #ddd5c3;   /* 組員信封（米白）：內側（最深） */
+  --letter-flap: #e6dfcf;     /* 組員信封：封蓋 */
+  --letter-front: #eee8db;    /* 組員信封：前面左右兩片 */
+  --letter-bottom: #f5f1e8;   /* 組員信封：前面下方那片（最亮） */
+  --board: #c99a63;           /* 菜籃目錄木板：板面 */
+  --board-grain: rgb(120 75 30 / 0.16); /* 木板：木紋線 */
+  --board-edge: #94663a;      /* 木板：前面的厚度 */
+  --board-shadow: rgb(70 40 10 / 0.3);  /* 蔬果落在木板上的影子 */
+  --dot: rgb(46 99 66 / 0.13);          /* 組員介紹頁：信紙點點 */
+  --gingham: rgb(127 176 143 / 0.14);   /* 組員介紹頁：野餐格紋布的綠色條紋 */
+}
+
+/* 頁內共用的 SVG 圖形，本身不佔空間 */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 第一個畫面：專題明信片 ---------- */
+.postcards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  /* 高度跟著內容走，不撐滿畫面：螢幕很高時，「往下認識組員」下面才不會空一大塊 */
+  padding: var(--space-5) var(--space-2) var(--space-3);
+  /* 明信片歪斜、飛進來時不要撐出左右捲動 */
+  overflow-x: clip;
+}
+
+.postcards-intro {
+  max-width: var(--width-text);
+  text-align: center;
+}
+
+.postcards-intro h1 {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 2.25rem;
+  line-height: 1.3;
+}
+
+/* 副標：比內文大 10px（手機 16→26px） */
+.postcards-intro p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 1.625rem;
+  line-height: 1.5;
+}
+
+/* 桌面：明信片疊在一起的地方 */
+.postcard-desk {
+  position: relative;
+  width: min(100%, 680px);
+}
+
+/* 三張明信片放在同一格，後面的疊在前面上面 */
+.postcard-stack {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postcard {
+  grid-area: 1 / 1;
+  /* --tilt：疊好時的角度；--from-x／--from-y：飛進來之前在哪裡 */
+  --tilt: 0deg;
+  --from-x: 0;
+  --from-y: 0;
+  transform: rotate(var(--tilt));
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+/* 第 1 張從下面浮上來，第 2 張從右邊、第 3 張從左邊飛進來 */
+.postcard:nth-child(1) { --tilt: -2deg; --from-y: 80px; }
+.postcard:nth-child(2) { --tilt: 2deg; --from-x: 70vw; --from-y: -40px; }
+.postcard:nth-child(3) { --tilt: -0.5deg; --from-x: -70vw; --from-y: -40px; }
+
+/* 還沒飛進來（只有 JS 會加這個 class） */
+.postcard.is-waiting {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(var(--from-x), var(--from-y)) rotate(calc(var(--tilt) * 6));
+}
+
+/* 明信片本體：外框是綠、橘相間的航空信斜條紋，裡面是米白紙 */
+.postcard-paper {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  border: 12px solid transparent;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--airmail-stripes) border-box;
+  box-shadow: 0 8px 28px var(--paper-shadow);
+}
+
+/* 左半（手機在上面）：照片，郵戳蓋在左上角 */
+.postcard-photo {
+  position: relative;
+}
+
+.postcard-photo img,
+.photo-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* 還沒有照片時的淺綠方塊 */
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* 郵戳：跟 footer 同一個設計，multiply 讓墨水像印在照片上 */
+.postcard-postmark {
+  position: absolute;
+  top: -22px;
+  left: -18px;
+  width: 150px;
+  height: auto;
+  overflow: visible;
+  color: var(--green);
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.postcard:nth-child(2) .postcard-postmark { transform: rotate(5deg); }
+.postcard:nth-child(3) .postcard-postmark { transform: rotate(-14deg); }
+
+/* 右半（手機在下面）：POSTCARD、郵票、說明，中間用細線隔開 */
+.postcard-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.postcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.postcard-label {
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  /* 窄螢幕也不要斷成好幾行 */
+  white-space: nowrap;
+}
+
+.postcard-label::before,
+.postcard-label::after {
+  content: " - ";
+}
+
+/* 右上角的 logo：直接放在米白紙上，不加底色 */
+.postcard-stamp {
+  flex: none;
+  width: 72px;
+}
+
+.postcard-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 說明文字寫在橫線上，像參考圖右邊的格線 */
+.postcard-caption {
+  display: block;
+  line-height: 2;
+  background: linear-gradient(transparent calc(100% - 1px), var(--line) calc(100% - 1px)) 0 0 / 100% 2em;
+}
+
+/* 透明的點擊按鈕，蓋在整疊明信片上（由 js/main.js 加上） */
+.postcard-next {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 明信片下方的小提示：「點一下明信片，看下一張」 */
+/* 點擊提示：綠底白字的膠囊，只有手指圖示和「點擊 click」；手指一直輕點，讓人知道明信片可以點 */
+.postcard-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  margin: calc(var(--space-2) * -1) 0 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--card);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.postcard-hint-icon {
+  font-size: 1.75rem;
+  animation: hint-tap 1.4s ease-in-out infinite;
+}
+
+@keyframes hint-tap {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(4px) scale(0.88);
+  }
+}
+
+
+/* 三張都疊好後才出現的「往下認識組員」：
+   只是提示可以往下捲，不做成按鈕；文字在上、箭頭在下 */
+.scroll-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+}
+
+.scroll-hint.is-waiting {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* 平板以上：明信片左右排，照片在左、說明在右 */
+@media (min-width: 768px) {
+  .postcard-desk {
+    width: min(100%, 760px);
+  }
+
+  .postcard-paper {
+    grid-template-columns: 1.3fr 1fr;
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .postcard-text {
+    padding: 0 0 0 var(--space-3);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .postcard:nth-child(1) { --tilt: -4deg; }
+  .postcard:nth-child(2) { --tilt: 3deg; }
+  .postcard:nth-child(3) { --tilt: -1deg; }
+}
+
+@media (min-width: 1024px) {
+  /* 桌機上明信片放大一點：螢幕夠高就到 900px；
+     比較矮的螢幕縮小一點，讓「往下認識組員」留在第一個畫面裡 */
+  .postcard-desk {
+    width: min(100%, clamp(560px, (100vh - 420px) * 1.8, 900px));
+    width: min(100%, clamp(560px, (100svh - 420px) * 1.8, 900px));
+  }
+
+  .postcard-paper {
+    padding: var(--space-4);
+  }
+
+  .postcard-caption {
+    font-size: 1.25rem;
+  }
+
+  .postcards-intro h1 {
+    font-size: 3.5rem;
+  }
+
+  /* 桌機副標：內文 18px＋10px */
+  .postcards-intro p {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- 組員介紹：每人一封信 ---------- */
+.members {
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  /* 野餐格紋布：直條和橫條各一層，交叉的地方顏色比較深，就是格紋 */
+  background:
+    linear-gradient(90deg, var(--gingham) 50%, transparent 50%) 0 0 / 40px 40px,
+    linear-gradient(var(--gingham) 50%, transparent 50%) 0 0 / 40px 40px,
+    var(--bg);
+  /* 卡片歪斜時不要撐出左右捲動 */
+  overflow-x: clip;
+  /* 點「往下認識組員」跳過來時，不要被 sticky header 擋住 */
+  scroll-margin-top: 65px;
+}
+
+.letter-list {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* 三張明信片看完前，組員區先藏起來（is-locked 只有 JS 會加），看完後淡入 */
+.members.is-locked {
+  display: none;
+}
+
+.members.is-revealing {
+  animation: members-reveal 700ms var(--ease-out);
+}
+
+@keyframes members-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- 組員介紹頁的背景 ---------- */
+/* 整頁：米白底上很淡的綠色小點點，像手帳的點點信紙 */
+.page-team {
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 2px);
+  background-size: 22px 22px;
+}
+
+/* 飄著的小插圖：慢慢上下浮動，純裝飾、點不到。
+   開啟「減少動態效果」時，檔案最後的規則會讓它們停住 */
+.deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  animation: deco-float 6s ease-in-out infinite;
+}
+
+@keyframes deco-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.postcards {
+  position: relative;
+}
+
+/* 標題左邊的紅蘿蔔、右邊的紙飛機 */
+.deco-carrot {
+  top: var(--space-4);
+  left: var(--space-2);
+  width: 40px;
+  height: 40px;
+  rotate: -18deg;
+}
+
+.deco-plane {
+  top: var(--space-5);
+  right: var(--space-2);
+  color: var(--green-soft);
+  font-size: 2.25rem;
+  rotate: -20deg;
+  animation-delay: -2s;
+}
+
+/* 信件旁邊的小插圖：手機和平板沒有空位，先不出現 */
+.letter-deco {
+  display: none;
+  top: 120px;
+  font-size: 3.5rem;
+}
+
+.deco-heart {
+  color: var(--airmail-amber);
+  rotate: 12deg;
+  animation-delay: -1s;
+}
+
+.deco-flower {
+  color: var(--green-soft);
+  rotate: -10deg;
+  animation-delay: -3s;
+}
+
+.deco-mail {
+  color: var(--green-soft);
+  rotate: 8deg;
+  animation-delay: -4.5s;
+}
+
+@media (min-width: 1024px) {
+  .deco-carrot {
+    top: var(--space-5);
+    left: calc(50% - 320px);
+    width: 72px;
+    height: 72px;
+  }
+
+  .deco-plane {
+    top: var(--space-5);
+    right: calc(50% - 320px);
+    font-size: 3.5rem;
+  }
+
+  /* 單數信靠左，插圖放在右邊的空位；雙數信相反 */
+  .letter-deco {
+    display: block;
+  }
+
+  .letter:nth-child(odd) .letter-deco {
+    left: calc(100% + 120px);
+  }
+
+  .letter:nth-child(even) .letter-deco {
+    right: calc(100% + 120px);
+  }
+}
+
+/* ---------- 菜籃目錄：蔬果從左右滾到木板上，點了跳到那封信 ---------- */
+.basket {
+  max-width: var(--width-page);
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+
+.basket-hint {
+  margin: 0 0 var(--space-2);
+  color: var(--text-sub);
+}
+
+/* 木板：兩層角度略不同的細線疊成木紋，下緣加厚當作木板的側面。
+   手機 3 個一排，平板以上 6 個排成一列 */
+.basket-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 10px solid var(--board-edge);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(178deg, transparent 0 11px, var(--board-grain) 11px 13px),
+    repeating-linear-gradient(181deg, transparent 0 23px, var(--board-grain) 23px 24px),
+    var(--board);
+  box-shadow: 0 12px 24px var(--paper-shadow);
+  list-style: none;
+  overflow: clip; /* 還在木板外的蔬果藏起來，看起來像從木板邊緣滾進來 */
+
+  /* 滾進來的距離與圈數，畫面越寬滾越多圈 */
+  --roll-distance: 100vw;
+  --roll-turn: 720deg;
+}
+
+/* 前 3 個從左邊滾進來，後 3 個從右邊 */
+.basket-list li {
+  --roll-from: calc(var(--roll-distance) * -1);
+  --roll-spin: calc(var(--roll-turn) * -1);
+}
+
+.basket-list li:nth-child(n + 4) {
+  --roll-from: var(--roll-distance);
+  --roll-spin: var(--roll-turn);
+}
+
+/* 靠中間的先出發，外側的跟在後面 */
+.basket-list li:nth-child(2),
+.basket-list li:nth-child(5) {
+  --roll-delay: 120ms;
+}
+
+.basket-list li:nth-child(1),
+.basket-list li:nth-child(6) {
+  --roll-delay: 240ms;
+}
+
+/* is-waiting 只有 JS 會加：等在木板外面 */
+.basket-list.is-waiting li {
+  translate: var(--roll-from) 0;
+  rotate: var(--roll-spin);
+}
+
+.basket-list.is-rolling li {
+  transition:
+    translate 1400ms var(--ease-out) var(--roll-delay, 0ms),
+    rotate 1400ms var(--ease-out) var(--roll-delay, 0ms);
+}
+
+.basket-link {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1);
+  border-radius: var(--radius-item);
+}
+
+.basket-link img {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 6px 4px var(--board-shadow));
+  transition: transform 200ms var(--ease-out);
+}
+
+/* 滑過或用鍵盤選到：蔬果在木板上跳一下 */
+.basket-link:hover img,
+.basket-link:focus-visible img {
+  transform: translateY(-6px) rotate(-8deg);
+}
+
+@media (min-width: 768px) {
+  .basket-list {
+    grid-template-columns: repeat(6, 1fr);
+    padding: var(--space-3) var(--space-2);
+    --roll-turn: 1080deg;
+  }
+}
+
+@media (min-width: 1024px) {
+  .basket {
+    margin-bottom: var(--space-6);
+  }
+
+  .basket-list {
+    border-bottom-width: 14px;
+    border-radius: 20px;
+    --roll-turn: 1440deg;
+  }
+
+  .basket-link img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* 一封信：卡片插在打開的信封裡，信封顏色跟 footer 一樣
+   --tilt：整封信歪的角度（桌機才有）
+   --back：信封背面的高度，--flap：封蓋的高度，--pocket：前面口袋的高度 */
+.letter {
+  --tilt: 0deg;
+  --back: 280px;
+  --flap: 110px;
+  --pocket: 200px;
+  /* --letter-pad：信封比卡片左右各寬多少 */
+  --letter-pad: 12px;
+  position: relative;
+  width: 100%;
+  padding: 0 var(--letter-pad);
+  transform: rotate(var(--tilt));
+  /* 從菜籃目錄跳過來時，不要被 sticky header 擋住 */
+  scroll-margin-top: calc(65px + var(--space-3));
+  /* 只裁掉下緣：卡片收進信封時，超出信封底部的部分不要露出來；
+     左右放很寬，旁邊的小插圖才不會被裁掉 */
+  clip-path: inset(-80px -100vw 0 -100vw);
+}
+
+/* 組員卡片（信紙）：版面照 App 動態牆貼文，外框跟明信片一樣是航空信斜條紋 */
+.member-card {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-3);
+  /* 底部留空給信封口袋蓋住，不會蓋到文字；
+     卡片底部再往上收一點，不會從信封下緣露出條紋 */
+  padding-bottom: var(--pocket);
+  margin-bottom: var(--space-3);
+  border: 12px solid transparent;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--airmail-stripes) border-box;
+  /* 跟 footer 信紙一樣的淡陰影，像一張浮起來的紙 */
+  box-shadow: 0 8px 28px var(--paper-shadow);
+}
+
+/* ---------- 信封（純裝飾） ---------- */
+.letter-envelope {
+  pointer-events: none;
+}
+
+/* 信封背面（內側） */
+.letter-back {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--back);
+  border-radius: 0 0 12px 12px;
+  background: var(--letter-inside);
+  box-shadow: 0 6px 18px var(--paper-shadow);
+}
+
+/* 封蓋：打開時是背面上緣往上翻的三角形，藏在卡片後面 */
+.letter-flap {
+  position: absolute;
+  right: 0;
+  bottom: var(--back);
+  left: 0;
+  height: var(--flap);
+  background: var(--letter-flap);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform-origin: bottom center;
+}
+
+/* 前面的口袋，疊在卡片上面；陰影讓摺邊看得出來 */
+.letter-front {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--pocket);
+  filter: drop-shadow(0 -2px 3px var(--envelope-edge));
+}
+
+/* 左右兩片從上角往中間摺 */
+.letter-front::before,
+.letter-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.letter-front::before {
+  background: var(--letter-front);
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 下方那片從底部往上摺，顏色最亮 */
+.letter-front::after {
+  background: var(--letter-bottom);
+  clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+}
+
+/* 郵戳：每個人一種蔬果，貼在口袋三片交會的地方 */
+.letter-seal {
+  --seal: 72px;
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--pocket) * 0.5 - var(--seal) / 2);
+  left: 50%;
+  width: var(--seal);
+  height: var(--seal);
+  margin-left: calc(var(--seal) / -2);
+  filter: drop-shadow(0 2px 3px var(--envelope-edge));
+  transform: rotate(-8deg);
+}
+
+.letter:nth-child(even) .letter-seal {
+  transform: rotate(8deg);
+}
+
+@media (min-width: 1024px) {
+  .letter-seal {
+    --seal: 96px;
+  }
+}
+
+/* ---------- 信封打開的動畫（class 由 js/main.js 加上與移除） ---------- */
+
+/* 信封的每一片都跟著 --drop 上下移動：
+   打開時，信封從卡片頂端往下滑到底部，看起來像把信封往下拉開、抽出信紙 */
+.letter-back,
+.letter-flap,
+.letter-front,
+.letter-seal {
+  translate: 0 var(--drop, 0px);
+}
+
+/* 還沒打開：這封信只佔一個信封的高度，封蓋闔上，卡片收起來看不到 */
+.letter.is-waiting {
+  height: var(--back);
+}
+
+.letter.is-waiting .letter-flap {
+  z-index: 3;
+  transform: perspective(600px) rotateX(180deg);
+}
+
+.letter.is-waiting .member-card {
+  position: absolute;
+  top: 0;
+  right: var(--letter-pad);
+  left: var(--letter-pad);
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* 打開中：封蓋先翻開，卡片淡入 */
+.letter.is-opening .letter-flap {
+  transition: transform 450ms ease-in-out;
+}
+
+.letter.is-opening .member-card {
+  transition: opacity 600ms ease-out 350ms;
+}
+
+/* 接著信封往下滑到卡片底部 */
+.letter.is-sliding .letter-back,
+.letter.is-sliding .letter-front,
+.letter.is-sliding .letter-seal {
+  transition: translate 900ms var(--ease-out) 300ms;
+}
+
+.letter.is-sliding .letter-flap {
+  transition: transform 450ms ease-in-out, translate 900ms var(--ease-out) 300ms;
+}
+
+/* 上方：照片在左，姓名、學號在右 */
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.member-head > div {
+  min-width: 0;
+}
+
+.member-photo {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-item);
+  object-fit: cover;
+  /* 照片都是直的：往上對齊一點，裁成方形時不會切到臉 */
+  object-position: center 25%;
+}
+
+/* 還沒有照片時的淺綠方塊，尺寸跟照片一樣 */
+.member-photo.photo-placeholder {
+  aspect-ratio: 1;
+  padding: var(--space-1);
+}
+
+.member-name {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+/* 系級學號：姓名下方的副標 */
+.member-id {
+  margin: 4px 0 0;
+  color: var(--green-dark);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.member-intro {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.member-note {
+  margin: 0 0 var(--space-3);
+}
+
+/* 心得分成好幾段時，段落之間靠近一點 */
+.member-note:has(+ .member-note) {
+  margin-bottom: var(--space-1);
+}
+
+/* 圓角小標籤：照 App 貼文下方的「分享」標籤 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.chip-link:hover {
+  background: var(--green);
+  color: var(--card);
+}
+
+.chip-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* 平板：卡片置中，不要太寬 */
+@media (min-width: 768px) {
+  .letter {
+    max-width: 560px;
+    justify-self: center;
+  }
+}
+
+/* 桌機：左右交錯，像信件散落在桌上 */
+@media (min-width: 1024px) {
+  .letter {
+    --back: 420px;
+    --flap: 160px;
+    --pocket: 300px;
+    max-width: 620px;
+    --letter-pad: 16px;
+  }
+
+  .letter:nth-child(odd) {
+    --tilt: -1.5deg;
+    justify-self: start;
+  }
+
+  .letter:nth-child(even) {
+    --tilt: 1.5deg;
+    justify-self: end;
+  }
+
+  /* 上下兩封稍微重疊一點，比較像隨手放的信 */
+  .letter + .letter {
+    margin-top: calc(var(--space-5) * -1);
+  }
+
+  .member-card {
+    padding: var(--space-4);
+    padding-bottom: var(--pocket);
+  }
+
+  .member-photo {
+    width: 112px;
+    height: 112px;
+  }
+
+  .member-name {
+    font-size: 2.25rem;
+  }
+
+  .member-intro {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- 回到頂端：固定在右下角的圓形按鈕，只有箭頭 ---------- */
+.back-to-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 50; /* 在信件上面、header 下面 */
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--card);
+  box-shadow: 0 6px 16px var(--paper-shadow);
+  text-decoration: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out),
+    visibility 250ms,
+    background-color 200ms ease;
+}
+
+.back-to-top .material-symbols-outlined {
+  font-size: 1.75rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+/* 滑過：底色變深，箭頭往上提一點 */
+.back-to-top:hover {
+  background: var(--green-dark);
+}
+
+.back-to-top:hover .material-symbols-outlined {
+  transform: translateY(-3px);
+}
+
+/* is-hidden 只有 JS 會加：還在第一個畫面時先藏起來 */
+.back-to-top.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .back-to-top {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
