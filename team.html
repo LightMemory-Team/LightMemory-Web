@@ -34,7 +34,278 @@
   </div>
 
   <main id="main">
-    <!-- 組員介紹內容 -->
+    <!-- 頁面共用的 SVG 圖形：明信片郵戳、GitHub 圖示。
+         footer 也有郵戳，id 已改名，避免同一頁重複 -->
+    <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="postcard-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <!-- 邊緣抖動：讓線條像蓋在紙上 -->
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="grain"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
+          <!-- 墨色深淺：有些地方墨水沾得比較少 -->
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="8" result="blot"></feTurbulence>
+          <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.3" result="inkAlpha"></feColorMatrix>
+          <feComposite in="rough" in2="inkAlpha" operator="in"></feComposite>
+        </filter>
+        <path id="postcard-ring" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"></path>
+      </defs>
+
+      <!-- 郵戳：跟 footer 同一個設計（圓形日戳＋右邊波浪線） -->
+      <symbol id="postcard-postmark" viewBox="0 0 204 120">
+        <g filter="url(#postcard-ink)" font-weight="700">
+          <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"></circle>
+          <circle cx="60" cy="60" r="39" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <text fill="currentColor" font-size="9" letter-spacing="0.5">
+            <textPath href="#postcard-ring" textLength="270" lengthAdjust="spacing">憶智防線・LIGHTMEMORY・罩亮你的心・</textPath>
+          </text>
+          <text x="60" y="45" text-anchor="middle" fill="currentColor" font-size="9">畢業專題</text>
+          <text x="60" y="68" text-anchor="middle" fill="currentColor" font-size="22" letter-spacing="1">A04</text>
+          <text x="60" y="83" text-anchor="middle" fill="currentColor" font-size="9">2026.12</text>
+          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M122 34q9.5-7 19 0t19 0t19 0t19 0"></path>
+            <path d="M122 52q9.5-7 19 0t19 0t19 0t19 0"></path>
+            <path d="M122 70q9.5-7 19 0t19 0t19 0t19 0"></path>
+            <path d="M122 88q9.5-7 19 0t19 0t19 0t19 0"></path>
+          </g>
+        </g>
+      </symbol>
+
+      <!-- GitHub 標誌 -->
+      <symbol id="icon-github" viewBox="0 0 16 16">
+        <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+      </symbol>
+    </svg>
+
+    <!-- 第一個畫面：專題回憶明信片，點一下疊上下一張 -->
+    <section class="postcards" aria-labelledby="page-title">
+      <div class="postcards-intro">
+        <h1 id="page-title">認識我們</h1>
+        <p>A04 憶智防線小組的六位成員。先看看我們做專題時寄出的明信片，再往下拆開每個人的信。</p>
+      </div>
+
+      <ol class="postcard-stack">
+        <li class="postcard">
+          <figure class="postcard-paper">
+            <div class="postcard-photo">
+              <!-- 照片到了以後換成：<img src="images/postcards/photo-01.jpg" width="800" height="600" alt="照片內容的說明"> -->
+              <div class="photo-placeholder">【待補：專題過程照片 1】</div>
+              <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+            </div>
+            <figcaption class="postcard-text">
+              <span class="postcard-top" aria-hidden="true">
+                <span class="postcard-label" lang="en">POSTCARD</span>
+                <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
+              </span>
+              <span class="postcard-caption">【待補：照片說明 1】</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="postcard">
+          <figure class="postcard-paper">
+            <div class="postcard-photo">
+              <!-- 照片到了以後換成：<img src="images/postcards/photo-02.jpg" width="800" height="600" alt="照片內容的說明"> -->
+              <div class="photo-placeholder">【待補：專題過程照片 2】</div>
+              <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+            </div>
+            <figcaption class="postcard-text">
+              <span class="postcard-top" aria-hidden="true">
+                <span class="postcard-label" lang="en">POSTCARD</span>
+                <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
+              </span>
+              <span class="postcard-caption">【待補：照片說明 2】</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="postcard">
+          <figure class="postcard-paper">
+            <div class="postcard-photo">
+              <!-- 照片到了以後換成：<img src="images/postcards/photo-03.jpg" width="800" height="600" alt="照片內容的說明"> -->
+              <div class="photo-placeholder">【待補：專題過程照片 3】</div>
+              <svg class="postcard-postmark" viewBox="0 0 204 120" aria-hidden="true" focusable="false"><use href="#postcard-postmark"></use></svg>
+            </div>
+            <figcaption class="postcard-text">
+              <span class="postcard-top" aria-hidden="true">
+                <span class="postcard-label" lang="en">POSTCARD</span>
+                <span class="postcard-stamp"><img src="images/logo.png" width="64" height="64" alt=""></span>
+              </span>
+              <span class="postcard-caption">【待補：照片說明 3】</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <a class="scroll-hint" href="#members">
+        往下認識組員
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+      </a>
+    </section>
+
+    <!-- 組員介紹：每人一封信，捲到時信封打開、卡片彈出 -->
+    <section class="members" id="members" aria-label="組員介紹">
+      <ol class="letter-list">
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">01</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-01.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 1 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 1 簡介】</h3>
+            <p class="member-note">【待補：組員 1 專題參與心得】</p>
+            <!-- 【待補：組員 1 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">02</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-02.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 2 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 2 簡介】</h3>
+            <p class="member-note">【待補：組員 2 專題參與心得】</p>
+            <!-- 【待補：組員 2 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">03</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-03.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 3 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 3 簡介】</h3>
+            <p class="member-note">【待補：組員 3 專題參與心得】</p>
+            <!-- 【待補：組員 3 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">04</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-04.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 4 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 4 簡介】</h3>
+            <p class="member-note">【待補：組員 4 專題參與心得】</p>
+            <!-- 【待補：組員 4 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">05</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-05.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 5 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 5 簡介】</h3>
+            <p class="member-note">【待補：組員 5 專題參與心得】</p>
+            <!-- 【待補：組員 5 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+
+        <li class="letter">
+          <!-- 信封：純裝飾 -->
+          <div class="letter-envelope" aria-hidden="true">
+            <span class="letter-back"></span>
+            <span class="letter-flap"><span class="letter-seal">06</span></span>
+            <span class="letter-front"></span>
+          </div>
+
+          <!-- 組員卡片 -->
+          <article class="member-card">
+            <div class="member-head">
+              <!-- 照片到了以後換成：<img class="member-photo" src="images/team/member-06.jpg" width="112" height="112" alt="組員姓名的照片" loading="lazy"> -->
+              <div class="member-photo photo-placeholder">【待補：組員照片】</div>
+              <div>
+                <h2 class="member-name">【待補：組員 6 姓名】</h2>
+                <p class="member-id">【待補：系級】・【待補：學號】</p>
+              </div>
+            </div>
+            <h3 class="member-intro">【待補：組員 6 簡介】</h3>
+            <p class="member-note">【待補：組員 6 專題參與心得】</p>
+            <!-- 【待補：組員 6 的 GitHub 網址】把 href 的 # 換成網址 -->
+            <a class="chip chip-link" href="#">
+              <svg class="chip-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub
+            </a>
+          </article>
+        </li>
+      </ol>
+    </section>
   </main>
 
   <!-- 全站 footer：內容在 js/partials/footer.js -->
