@@ -37,6 +37,10 @@
   --letter-flap: #e6dfcf;     /* 組員信封：封蓋 */
   --letter-front: #eee8db;    /* 組員信封：前面左右兩片 */
   --letter-bottom: #f5f1e8;   /* 組員信封：前面下方那片（最亮） */
+  --board: #c99a63;           /* 菜籃目錄木板：板面 */
+  --board-grain: rgb(120 75 30 / 0.16); /* 木板：木紋線 */
+  --board-edge: #94663a;      /* 木板：前面的厚度 */
+  --board-shadow: rgb(70 40 10 / 0.3);  /* 蔬果落在木板上的影子 */
 
   /* 間距：只用這幾個值 */
   --space-1: 8px;
@@ -1107,6 +1111,121 @@ a.footer-pill:hover {
   list-style: none;
 }
 
+/* ---------- 菜籃目錄：蔬果從左右滾到木板上，點了跳到那封信 ---------- */
+.basket {
+  max-width: var(--width-page);
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+
+.basket-hint {
+  margin: 0 0 var(--space-2);
+  color: var(--text-sub);
+}
+
+/* 木板：兩層角度略不同的細線疊成木紋，下緣加厚當作木板的側面。
+   手機 3 個一排，平板以上 6 個排成一列 */
+.basket-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 10px solid var(--board-edge);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(178deg, transparent 0 11px, var(--board-grain) 11px 13px),
+    repeating-linear-gradient(181deg, transparent 0 23px, var(--board-grain) 23px 24px),
+    var(--board);
+  box-shadow: 0 12px 24px var(--paper-shadow);
+  list-style: none;
+  overflow: clip; /* 還在木板外的蔬果藏起來，看起來像從木板邊緣滾進來 */
+
+  /* 滾進來的距離與圈數，畫面越寬滾越多圈 */
+  --roll-distance: 100vw;
+  --roll-turn: 720deg;
+}
+
+/* 前 3 個從左邊滾進來，後 3 個從右邊 */
+.basket-list li {
+  --roll-from: calc(var(--roll-distance) * -1);
+  --roll-spin: calc(var(--roll-turn) * -1);
+}
+
+.basket-list li:nth-child(n + 4) {
+  --roll-from: var(--roll-distance);
+  --roll-spin: var(--roll-turn);
+}
+
+/* 靠中間的先出發，外側的跟在後面 */
+.basket-list li:nth-child(2),
+.basket-list li:nth-child(5) {
+  --roll-delay: 120ms;
+}
+
+.basket-list li:nth-child(1),
+.basket-list li:nth-child(6) {
+  --roll-delay: 240ms;
+}
+
+/* is-waiting 只有 JS 會加：等在木板外面 */
+.basket-list.is-waiting li {
+  translate: var(--roll-from) 0;
+  rotate: var(--roll-spin);
+}
+
+.basket-list.is-rolling li {
+  transition:
+    translate 1400ms var(--ease-out) var(--roll-delay, 0ms),
+    rotate 1400ms var(--ease-out) var(--roll-delay, 0ms);
+}
+
+.basket-link {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-1);
+  border-radius: var(--radius-item);
+}
+
+.basket-link img {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 6px 4px var(--board-shadow));
+  transition: transform 200ms var(--ease-out);
+}
+
+/* 滑過或用鍵盤選到：蔬果在木板上跳一下 */
+.basket-link:hover img,
+.basket-link:focus-visible img {
+  transform: translateY(-6px) rotate(-8deg);
+}
+
+@media (min-width: 768px) {
+  .basket-list {
+    grid-template-columns: repeat(6, 1fr);
+    padding: var(--space-3) var(--space-2);
+    --roll-turn: 1080deg;
+  }
+}
+
+@media (min-width: 1024px) {
+  .basket {
+    margin-bottom: var(--space-6);
+  }
+
+  .basket-list {
+    border-bottom-width: 14px;
+    border-radius: 20px;
+    --roll-turn: 1440deg;
+  }
+
+  .basket-link img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
 /* 一封信：卡片插在打開的信封裡，信封顏色跟 footer 一樣
    --tilt：整封信歪的角度（桌機才有）
    --back：信封背面的高度，--flap：封蓋的高度，--pocket：前面口袋的高度 */
@@ -1115,10 +1234,14 @@ a.footer-pill:hover {
   --back: 280px;
   --flap: 110px;
   --pocket: 200px;
+  /* --letter-pad：信封比卡片左右各寬多少 */
+  --letter-pad: 12px;
   position: relative;
   width: 100%;
-  padding: 0 12px;
+  padding: 0 var(--letter-pad);
   transform: rotate(var(--tilt));
+  /* 從菜籃目錄跳過來時，不要被 sticky header 擋住 */
+  scroll-margin-top: calc(65px + var(--space-3));
   /* 只裁掉下緣：卡片收進信封時，超出信封底部的部分不要露出來 */
   clip-path: inset(-80px -80px 0 -80px);
 }
@@ -1227,26 +1350,52 @@ a.footer-pill:hover {
 
 /* ---------- 信封打開的動畫（class 由 js/main.js 加上與移除） ---------- */
 
-/* 還沒打開：封蓋闔上、蓋在最上面；卡片收在信封裡看不到 */
+/* 信封的每一片都跟著 --drop 上下移動：
+   打開時，信封從卡片頂端往下滑到底部，看起來像把信封往下拉開、抽出信紙 */
+.letter-back,
+.letter-flap,
+.letter-front,
+.letter-seal {
+  translate: 0 var(--drop, 0px);
+}
+
+/* 還沒打開：這封信只佔一個信封的高度，封蓋闔上，卡片收起來看不到 */
+.letter.is-waiting {
+  height: var(--back);
+}
+
 .letter.is-waiting .letter-flap {
   z-index: 3;
   transform: perspective(600px) rotateX(180deg);
 }
 
 .letter.is-waiting .member-card {
+  position: absolute;
+  top: 0;
+  right: var(--letter-pad);
+  left: var(--letter-pad);
+  visibility: hidden;
   opacity: 0;
-  transform: translateY(calc(100% - var(--back))) scale(0.94);
 }
 
-/* 打開中：封蓋先翻開，卡片接著從信封裡彈出來 */
+/* 打開中：封蓋先翻開，卡片淡入 */
 .letter.is-opening .letter-flap {
   transition: transform 450ms ease-in-out;
 }
 
 .letter.is-opening .member-card {
-  transition:
-    opacity 400ms ease-out 300ms,
-    transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 300ms;
+  transition: opacity 600ms ease-out 350ms;
+}
+
+/* 接著信封往下滑到卡片底部 */
+.letter.is-sliding .letter-back,
+.letter.is-sliding .letter-front,
+.letter.is-sliding .letter-seal {
+  transition: translate 900ms var(--ease-out) 300ms;
+}
+
+.letter.is-sliding .letter-flap {
+  transition: transform 450ms ease-in-out, translate 900ms var(--ease-out) 300ms;
 }
 
 /* 上方：照片在左，姓名、學號在右 */
@@ -1350,7 +1499,7 @@ a.footer-pill:hover {
     --flap: 160px;
     --pocket: 300px;
     max-width: 620px;
-    padding: 0 16px;
+    --letter-pad: 16px;
   }
 
   .letter:nth-child(odd) {

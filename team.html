@@ -142,8 +142,51 @@
 
     <!-- 組員介紹：每人一封信，捲到時信封打開、卡片彈出 -->
     <section class="members" id="members" aria-label="組員介紹">
+      <!-- 菜籃目錄：每位組員一種蔬果（跟信封上的郵戳一樣），捲到時從左右滾到木板上，點了直接跳到那封信。姓名只給螢幕閱讀器念 -->
+      <nav class="basket" aria-label="組員目錄">
+        <p class="basket-hint">點一下蔬果，直接打開那位組員的信</p>
+        <ul class="basket-list">
+          <li>
+            <a class="basket-link" href="#member-1">
+              <img src="images/cabbage.png" width="512" height="512" alt="">
+              <span class="sr-only">黃詩雅</span>
+            </a>
+          </li>
+          <li>
+            <a class="basket-link" href="#member-2">
+              <img src="images/apple.png" width="512" height="512" alt="">
+              <span class="sr-only">吳世雯</span>
+            </a>
+          </li>
+          <li>
+            <a class="basket-link" href="#member-3">
+              <img src="images/fish.png" width="512" height="512" alt="">
+              <span class="sr-only">蔡欣紜</span>
+            </a>
+          </li>
+          <li>
+            <a class="basket-link" href="#member-4">
+              <img src="images/orange.png" width="512" height="512" alt="">
+              <span class="sr-only">蔡曉慧</span>
+            </a>
+          </li>
+          <li>
+            <a class="basket-link" href="#member-5">
+              <img src="images/tomato.png" width="512" height="512" alt="">
+              <span class="sr-only">【待補：組員 5】</span>
+            </a>
+          </li>
+          <li>
+            <a class="basket-link" href="#member-6">
+              <img src="images/fried-egg.png" width="512" height="512" alt="">
+              <span class="sr-only">【待補：組員 6】</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
       <ol class="letter-list">
-        <li class="letter">
+        <li class="letter" id="member-1">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
@@ -169,7 +212,7 @@
           </article>
         </li>
 
-        <li class="letter">
+        <li class="letter" id="member-2">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
@@ -195,7 +238,7 @@
           </article>
         </li>
 
-        <li class="letter">
+        <li class="letter" id="member-3">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
@@ -221,13 +264,13 @@
           </article>
         </li>
 
-        <li class="letter">
+        <li class="letter" id="member-4">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
             <span class="letter-flap"></span>
             <span class="letter-front"></span>
-            <img class="letter-seal" src="images/carrot.png" width="512" height="512" alt="">
+            <img class="letter-seal" src="images/orange.png" width="512" height="512" alt="">
           </div>
 
           <!-- 組員卡片 -->
@@ -249,7 +292,7 @@
           </article>
         </li>
 
-        <li class="letter">
+        <li class="letter" id="member-5">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
@@ -276,7 +319,7 @@
           </article>
         </li>
 
-        <li class="letter">
+        <li class="letter" id="member-6">
           <!-- 信封：純裝飾 -->
           <div class="letter-envelope" aria-hidden="true">
             <span class="letter-back"></span>
