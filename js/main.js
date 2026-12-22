@@ -161,3 +161,62 @@ if (envelope && !reduceMotion && 'IntersectionObserver' in window
   // 用 Tab 鍵移到信紙裡的連結時，馬上把信紙拿出來
   envelope.addEventListener('focusin', openEnvelope, { once: true });
 }
+
+// -----------------------------------------
+// 組員介紹頁：專題明信片，點一下疊上下一張
+// 第 1 張進頁面時自己飛進來，之後每點一下多疊一張；
+// 三張都疊好後，才出現「往下認識組員」。捲動不會被鎖住。
+// 沒有 JS 或開了「減少動態效果」時，三張直接疊好、提示直接出現。
+// -----------------------------------------
+const postcardDesk = document.querySelector('.postcard-desk');
+const scrollHint = document.querySelector('.scroll-hint');
+
+if (postcardDesk && scrollHint && !reduceMotion) {
+  const postcards = [...postcardDesk.querySelectorAll('.postcard')];
+  let shownCount = 0;
+
+  // 蓋在整疊明信片上的透明按鈕，滑鼠、觸控、鍵盤都能用
+  const nextButton = document.createElement('button');
+  nextButton.type = 'button';
+  nextButton.className = 'postcard-next';
+  nextButton.setAttribute('aria-label', '看下一張明信片');
+
+  // 明信片下方的提示；aria-live 讓螢幕閱讀器念出目前看到第幾張
+  const postcardHint = document.createElement('p');
+  postcardHint.className = 'postcard-hint';
+  postcardHint.setAttribute('aria-live', 'polite');
+
+  const showNextPostcard = () => {
+    if (shownCount >= postcards.length) return;
+
+    postcards[shownCount].classList.remove('is-waiting');
+    shownCount += 1;
+
+    const leftCount = postcards.length - shownCount;
+
+    if (leftCount > 0) {
+      postcardHint.textContent = `點一下明信片，看下一張（${shownCount} / ${postcards.length}）`;
+      nextButton.setAttribute('aria-label', `看下一張明信片，還有 ${leftCount} 張`);
+      return;
+    }
+
+    // 三張都疊好了：拿掉按鈕，出現「往下認識組員」
+    const hadFocus = document.activeElement === nextButton;
+    nextButton.remove();
+    postcardHint.textContent = '明信片都看完了！';
+    scrollHint.classList.remove('is-waiting');
+    // 用鍵盤操作的人，焦點接著移到「往下認識組員」，不會不見
+    if (hadFocus) scrollHint.focus({ preventScroll: true });
+  };
+
+  // 先把明信片和「往下認識組員」藏起來，再放上按鈕與提示
+  postcards.forEach((postcard) => postcard.classList.add('is-waiting'));
+  scrollHint.classList.add('is-waiting');
+  postcardDesk.append(nextButton);
+  postcardDesk.after(postcardHint);
+
+  nextButton.addEventListener('click', showNextPostcard);
+
+  // 第 1 張稍等一下再飛進來，讓人看得到進場
+  window.setTimeout(showNextPostcard, 300);
+}
