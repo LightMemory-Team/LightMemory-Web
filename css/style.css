@@ -1,0 +1,808 @@
+/* =========================================
+   設計變數：顏色、間距、圓角、寬度都從這裡取
+   ========================================= */
+:root {
+  /* 顏色 */
+  --green: #2e6342;       /* 主色：按鈕、連結、標題 */
+  --green-dark: #234d33;  /* 滑過按鈕、淺綠底上的文字 */
+  --green-soft: #7fb08f;  /* 裝飾、漸層 */
+  --green-pale: #e3ede5;  /* 淺綠區塊底色 */
+  --bg: #f7f6f1;          /* 頁面底色（米白） */
+  --card: #ffffff;        /* 卡片底色 */
+  --text: #1e1e1e;        /* 內文 */
+  --text-sub: #595959;    /* 次要文字 */
+  --line: #e4e2da;        /* 分隔線、卡片邊框 */
+  --error: #b3261e;       /* 錯誤訊息 */
+  --amber-bg: #fdebd3;    /* 點數、小標籤的底色 */
+  --amber-text: #8a4b0f;  /* 暖橘底上的文字 */
+  --gold: #ffb300;        /* 只用在勳章等圖示，不放文字 */
+  --bg-clear: rgb(247 246 241 / 0); /* 透明的頁面底色，給漸層用 */
+  --header-bg: rgb(247 246 241 / 0.88); /* header 半透明米白，捲動時透出底下內容 */
+  --envelope-inside: #cdb38a; /* footer 信封：內側（最深） */
+  --envelope-flap: #dbc39c;   /* footer 信封：打開的封蓋 */
+  --envelope-front: #e8d6b4;  /* footer 信封：前面左右兩片 */
+  --envelope-bottom: #efe1c6; /* footer 信封：前面下方那片（最亮） */
+  --envelope-edge: rgb(90 60 20 / 0.22); /* 信封摺邊的陰影 */
+  --paper-shadow: rgb(30 30 30 / 0.12);  /* 信紙浮在信封上的陰影 */
+
+  /* 間距：只用這幾個值 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+
+  /* 圓角 */
+  --radius-card: 24px;
+  --radius-item: 18px;    /* 卡片裡的項目、聊天泡泡 */
+  --radius-pill: 999px;
+
+  /* 寬度 */
+  --width-page: 1120px;   /* 頁面內容最寬 */
+  --width-text: 36em;     /* 長段文字最寬，約 36 個中文字 */
+
+  /* 動態：仿 glossar 的彈性曲線 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   基本設定
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "SimSun", serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--green);
+}
+
+/* 鍵盤操作時的焦點外框，不要拿掉 */
+:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+/* 只給螢幕閱讀器念的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 桌機內文放大一點 */
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+/* =========================================
+   Header
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+}
+
+/* 跳到主要內容：平常藏起來，用 Tab 鍵時才出現 */
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 1;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-1) var(--space-2);
+}
+
+/* 左邊的 logo 與名稱 */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.brand-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* 手機版三條線按鈕 */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.menu-toggle:hover {
+  color: var(--green-dark);
+}
+
+/* 手機版：選單平常收起來，按下三條線才展開 */
+.site-nav {
+  display: none;
+  flex-basis: 100%;
+}
+
+.menu-toggle[aria-expanded="true"] + .site-nav {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+/* 選單文字：右下角藏一根紅蘿蔔，滑過時才彈出來 */
+.nav-text {
+  position: relative;
+}
+
+.nav-text::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 12px);
+  left: calc(100% - 3px);
+  width: 20px;
+  height: 20px;
+  background: url("../images/carrot.png") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.4) rotate(-40deg);
+  transform-origin: 20% 80%;
+  transition:
+    opacity 150ms ease-out,
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 滑過或用 Tab 移到選單時：文字變綠、紅蘿蔔彈出 */
+.nav-link:hover,
+.nav-link:focus-visible,
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  color: var(--green);
+}
+
+.nav-link:hover .nav-text::after,
+.nav-link:focus-visible .nav-text::after,
+.dropdown-link:hover .nav-text::after,
+.dropdown-link:focus-visible .nav-text::after {
+  opacity: 1;
+  transform: scale(1) rotate(-10deg);
+}
+
+/* 目前所在的頁面：綠色粗體，紅蘿蔔一直留著 */
+.nav-link[aria-current="page"],
+.dropdown-toggle.is-current,
+.dropdown-link[aria-current="page"] {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.nav-link[aria-current="page"] .nav-text::after,
+.dropdown-toggle.is-current .nav-text::after,
+.dropdown-link[aria-current="page"] .nav-text::after {
+  opacity: 1;
+  transform: scale(1) rotate(-10deg);
+}
+
+/* 「系統展示」文字和箭頭之間留空，紅蘿蔔才不會壓到箭頭 */
+.dropdown-toggle .nav-text {
+  margin-right: 14px;
+}
+
+.dropdown-toggle .material-symbols-outlined {
+  font-size: 1.25rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.dropdown-toggle[aria-expanded="true"] .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+/* 手機版：子選單在「系統展示」下方往內縮排展開 */
+.dropdown-menu {
+  display: none;
+  margin: 0;
+  padding: 4px 0 4px var(--space-3);
+  list-style: none;
+}
+
+.dropdown-toggle[aria-expanded="true"] + .dropdown-menu {
+  display: block;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-item);
+  color: var(--text);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+/* 沒有 JS 時的備用連結 */
+.noscript-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 平板以上：選單橫排，子選單變成浮動的下拉框 */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-wrap: nowrap;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    flex-basis: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+
+  .nav-link {
+    width: auto;
+    min-height: 44px;
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    min-width: 180px;
+    padding: var(--space-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-item);
+    background: var(--card);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms;
+  }
+
+  /* 補上按鈕和下拉框之間的空隙，滑鼠移過去時選單才不會消失 */
+  .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--space-1);
+  }
+
+  .dropdown-toggle[aria-expanded="true"] + .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* 有滑鼠的裝置：滑過「系統展示」就打開 */
+@media (min-width: 768px) and (hover: hover) {
+  .nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-dropdown:hover .dropdown-toggle .material-symbols-outlined {
+    transform: rotate(180deg);
+  }
+}
+
+/* =========================================
+   Footer（版面參考 glossar.app）
+   ========================================= */
+
+/* 讓 footer 在內容很少時也貼在畫面最下方 */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* 底部留出一段高度，讓背景畫作從面板下方露出來 */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--space-6);
+  padding: 0 12px clamp(200px, 36vw, 520px);
+}
+
+/* 背景畫作：貼齊 footer 底部，上半段被面板蓋住 */
+.footer-landscape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(420px, 60vw, 880px);
+  overflow: hidden; /* 畫作放大時不要超出外框，頂端漸層才蓋得住 */
+}
+
+.footer-landscape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 100%; /* 手機畫面變窄時，保留右邊的柏樹 */
+  will-change: transform, opacity; /* 捲動縮放由 js/main.js 控制 */
+}
+
+/* 畫作頂端從頁面米白色漸漸透明，接縫才不明顯 */
+.footer-landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--bg) 0%, var(--bg-clear) 45%);
+}
+
+/* ---------- 信封 ---------- */
+/* 信紙從打開的信封裡抽出一半：
+   --flap 是封蓋的高度，--pocket 是前面口袋蓋住信紙底部的高度，
+   --peek 是信紙收在信封裡時露出口袋的高度 */
+.footer-envelope {
+  --flap: 64px;
+  --pocket: 72px;
+  --peek: 48px;
+  position: relative;
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0 14px;
+  /* 只裁掉下緣：信紙收進信封時，超出信封底部的部分不要露出來 */
+  clip-path: inset(-80px -80px 0 -80px);
+}
+
+/* 信封背面（內側），只佔下半部，上半部的信紙露在外面 */
+.envelope-back {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 55%;
+  border-radius: 0 0 10px 10px;
+  background: var(--envelope-inside);
+}
+
+/* 打開的封蓋：從背面上緣往上翻的三角形 */
+.envelope-back::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--flap);
+  background: var(--envelope-flap);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+/* 信封前面的口袋，疊在信紙上面；陰影讓摺邊看得出來 */
+.envelope-front {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--pocket);
+  filter: drop-shadow(0 -2px 3px var(--envelope-edge));
+  pointer-events: none;
+}
+
+/* 左右兩片從上角往中間摺 */
+.envelope-front::before,
+.envelope-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.envelope-front::before {
+  background: var(--envelope-front);
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 下方那片從底部往上摺，顏色最亮 */
+.envelope-front::after {
+  background: var(--envelope-bottom);
+  clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+}
+
+/* 信紙：純白底，底部留空給信封口袋蓋住 */
+.footer-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3) calc(var(--space-3) + var(--pocket));
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: 0 2px 12px var(--paper-shadow);
+  transition: transform 1400ms var(--ease-out) 150ms;
+}
+
+/* 收在信封裡：往下移到只剩頂端露出口袋（由 js/main.js 加上與移除） */
+.footer-envelope.is-tucked .footer-panel {
+  transform: translateY(calc(100% - var(--pocket) - var(--peek)));
+}
+
+/* ---------- 郵戳 ---------- */
+/* 墨色用 currentColor 跟著 color 走；multiply 讓墨水像印在紙上 */
+.footer-postmark {
+  display: block;
+  width: 204px;
+  color: var(--green);
+  text-decoration: none;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transform: rotate(-6deg);
+  transition: transform 200ms cubic-bezier(0.07, 0.3, 0.1, 0.9), opacity 200ms ease;
+}
+
+.footer-postmark:hover {
+  opacity: 1;
+  transform: rotate(-6deg) scale(1.04);
+}
+
+.postmark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.postmark-ring-text {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.postmark-label,
+.postmark-date {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.postmark-code {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- 製作者與彈出 logo ---------- */
+.footer-credit {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.credit-lead,
+.credit-tail {
+  display: inline;
+}
+
+.credit-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 2px;
+  vertical-align: -14px;
+}
+
+.credit-name-wrap {
+  display: inline-flex;
+  position: relative;
+}
+
+.credit-name {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.credit-name:hover {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+/* 紅蘿蔔平常藏在組名上方，滑過或用 Tab 移到組名時才淡入 */
+.credit-popup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--green-pale);
+  border-radius: 50%;
+  background: var(--card) url("../images/carrot.png") center / 36px 36px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px) rotate(5deg);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 280ms cubic-bezier(0.07, 0.3, 0.1, 0.9) 200ms,
+    transform 340ms cubic-bezier(0.07, 0.3, 0.1, 0.9) 200ms;
+}
+
+.credit-name-wrap:hover .credit-popup,
+.credit-name-wrap:focus-within .credit-popup {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(0deg);
+}
+
+.credit-team {
+  display: block;
+}
+
+/* ---------- 資訊膠囊 ---------- */
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-pill {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+/* 只有連結膠囊有滑過效果，純文字的不變 */
+a.footer-pill:hover {
+  border-color: var(--green-soft);
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
+/* 壓在畫作上，加半透明米白底才看得清楚 */
+.footer-copy {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-2) auto 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-item);
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 平板以上：郵戳在上、膠囊在中、製作者在膠囊下方，全部靠左 */
+@media (min-width: 768px) {
+  .site-footer {
+    padding-right: var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  .footer-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    align-items: end;
+    gap: var(--space-3);
+    min-height: 360px;
+    padding: var(--space-5) var(--space-5) calc(var(--space-4) + var(--pocket));
+  }
+
+  .footer-envelope {
+    --flap: 200px;
+    --pocket: 120px;
+    --peek: 72px;
+    padding: 0 var(--space-6);
+  }
+
+  .footer-postmark {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    width: 248px;
+  }
+
+  .footer-meta {
+    grid-area: 2 / 1;
+    width: auto;
+  }
+
+  .meta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .footer-pill {
+    min-height: 40px;
+    padding-right: var(--space-4); /* 文字靠左、右邊留空，仿 glossar 的膠囊 */
+  }
+
+  .footer-credit {
+    grid-area: 3 / 1;
+  }
+}
+
+/* ---------- 滑鼠拖尾的紅蘿蔔（由 js/main.js 產生） ---------- */
+.carrot-trail {
+  position: absolute;
+  z-index: 3; /* 蓋在信封口袋上面 */
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px; /* 讓紅蘿蔔中心對準游標 */
+  pointer-events: none;
+  animation: carrot-pop 900ms var(--ease-out) forwards;
+}
+
+/* 彈出、往上飄、淡出 */
+@keyframes carrot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(var(--carrot-turn));
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.1) rotate(var(--carrot-turn));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8) rotate(var(--carrot-turn));
+  }
+}
+
+/* =========================================
+   尊重「減少動態效果」設定
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

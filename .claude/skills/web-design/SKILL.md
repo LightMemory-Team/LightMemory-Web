@@ -71,7 +71,7 @@ description: 憶智防線（LightMemory）產品網站的設計規範，包含�
 
 ## 文字
 
-- 字體：`"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif`，粗細只用 400、500、700。
+- 字體：全站用思源宋體，`"Noto Serif TC", "Songti TC", "PMingLiU", "SimSun", serif`，粗細只用 400、500、700。不要直接指定 SimSun 當主字體：它只有 Windows 內建、不能當網路字體，而且是簡體字形。
 - 內文建議 16px 以上，圖說、標籤等小字建議 14px 以上。字級用 `rem`。下表是建議值，可以依版面調整。
 
 | 用途 | 手機 | 桌機 | 粗細 | 行高 |
