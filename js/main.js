@@ -163,13 +163,14 @@ if (envelope && !reduceMotion && 'IntersectionObserver' in window
 }
 
 // -----------------------------------------
-// 組員介紹頁：專題明信片，點一下疊上下一張
+// 組員介紹頁：專題明信片，點一下疊上下一張；三張看完才出現組員區
 // 第 1 張進頁面時自己飛進來，之後每點一下多疊一張；
 // 三張都疊好後，才出現「往下認識組員」。捲動不會被鎖住。
 // 沒有 JS 或開了「減少動態效果」時，三張直接疊好、提示直接出現。
 // -----------------------------------------
 const postcardDesk = document.querySelector('.postcard-desk');
 const scrollHint = document.querySelector('.scroll-hint');
+const membersSection = document.querySelector('.members');
 
 if (postcardDesk && scrollHint && !reduceMotion) {
   const postcards = [...postcardDesk.querySelectorAll('.postcard')];
@@ -205,6 +206,11 @@ if (postcardDesk && scrollHint && !reduceMotion) {
     nextButton.remove();
     postcardHint.textContent = '明信片都看完了！';
     scrollHint.classList.remove('is-waiting');
+    // 組員區（菜籃目錄和信件）這時才出現
+    if (membersSection && membersSection.classList.contains('is-locked')) {
+      membersSection.classList.remove('is-locked');
+      membersSection.classList.add('is-revealing');
+    }
     // 用鍵盤操作的人，焦點接著移到「往下認識組員」，不會不見
     if (hadFocus) scrollHint.focus({ preventScroll: true });
   };
@@ -212,6 +218,14 @@ if (postcardDesk && scrollHint && !reduceMotion) {
   // 先把明信片和「往下認識組員」藏起來，再放上按鈕與提示
   postcards.forEach((postcard) => postcard.classList.add('is-waiting'));
   scrollHint.classList.add('is-waiting');
+  // 組員區先藏起來，三張明信片看完才出現。
+  // 從別頁直接連到某位組員（網址有 #member-3 這類）時不藏，才不會跳到空白
+  const linkedTarget = location.hash
+    ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    : null;
+  const linkedToMembers = Boolean(linkedTarget && membersSection
+    && membersSection.contains(linkedTarget));
+  if (membersSection && !linkedToMembers) membersSection.classList.add('is-locked');
   postcardDesk.append(nextButton);
   postcardDesk.after(postcardHint);
 

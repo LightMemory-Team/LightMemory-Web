@@ -829,10 +829,8 @@ a.footer-pill:hover {
   flex-direction: column;
   align-items: center;
   gap: var(--space-4);
-  /* 大約佔滿第一個畫面：扣掉 sticky header 的高度（約 65px） */
-  min-height: calc(100vh - 65px);
-  min-height: calc(100svh - 65px);
-  padding: var(--space-5) var(--space-2);
+  /* 高度跟著內容走，不撐滿畫面：螢幕很高時，「往下認識組員」下面才不會空一大塊 */
+  padding: var(--space-5) var(--space-2) var(--space-3);
   /* 明信片歪斜、飛進來時不要撐出左右捲動 */
   overflow-x: clip;
 }
@@ -1063,11 +1061,6 @@ a.footer-pill:hover {
 }
 
 @media (min-width: 1024px) {
-  .postcards {
-    padding-top: var(--space-5);
-    padding-bottom: var(--space-5);
-  }
-
   /* 桌機上明信片放大一點：螢幕夠高就到 900px；
      比較矮的螢幕縮小一點，讓「往下認識組員」留在第一個畫面裡 */
   .postcard-desk {
@@ -1095,7 +1088,7 @@ a.footer-pill:hover {
 
 /* ---------- 組員介紹：每人一封信 ---------- */
 .members {
-  padding: var(--space-5) var(--space-2) 0;
+  padding: var(--space-3) var(--space-2) 0;
   /* 卡片歪斜時不要撐出左右捲動 */
   overflow-x: clip;
   /* 點「往下認識組員」跳過來時，不要被 sticky header 擋住 */
@@ -1109,6 +1102,22 @@ a.footer-pill:hover {
   margin: 0 auto;
   padding: 0;
   list-style: none;
+}
+
+/* 三張明信片看完前，組員區先藏起來（is-locked 只有 JS 會加），看完後淡入 */
+.members.is-locked {
+  display: none;
+}
+
+.members.is-revealing {
+  animation: members-reveal 700ms var(--ease-out);
+}
+
+@keyframes members-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 /* ---------- 菜籃目錄：蔬果從左右滾到木板上，點了跳到那封信 ---------- */
@@ -1490,10 +1499,6 @@ a.footer-pill:hover {
 
 /* 桌機：左右交錯，像信件散落在桌上 */
 @media (min-width: 1024px) {
-  .members {
-    padding-top: var(--space-6);
-  }
-
   .letter {
     --back: 420px;
     --flap: 160px;
