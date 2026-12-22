@@ -182,10 +182,13 @@ if (postcardDesk && scrollHint && !reduceMotion) {
   nextButton.className = 'postcard-next';
   nextButton.setAttribute('aria-label', '看下一張明信片');
 
-  // 明信片下方的提示；aria-live 讓螢幕閱讀器念出目前看到第幾張
+  // 明信片下方的提示：綠色膠囊，只放點擊手勢圖示和「點擊 click」。
+  // 看到第幾張由上面按鈕的 aria-label 念給螢幕閱讀器聽，提示本身只是裝飾
   const postcardHint = document.createElement('p');
   postcardHint.className = 'postcard-hint';
-  postcardHint.setAttribute('aria-live', 'polite');
+  postcardHint.setAttribute('aria-hidden', 'true');
+  postcardHint.innerHTML = '<span class="material-symbols-outlined postcard-hint-icon">touch_app</span>'
+    + '點擊 <span lang="en">click</span>';
 
   const showNextPostcard = () => {
     if (shownCount >= postcards.length) return;
@@ -196,7 +199,6 @@ if (postcardDesk && scrollHint && !reduceMotion) {
     const leftCount = postcards.length - shownCount;
 
     if (leftCount > 0) {
-      postcardHint.textContent = `點一下明信片，看下一張（${shownCount} / ${postcards.length}）`;
       nextButton.setAttribute('aria-label', `看下一張明信片，還有 ${leftCount} 張`);
       return;
     }
@@ -204,12 +206,14 @@ if (postcardDesk && scrollHint && !reduceMotion) {
     // 三張都疊好了：拿掉按鈕，出現「往下認識組員」
     const hadFocus = document.activeElement === nextButton;
     nextButton.remove();
-    postcardHint.textContent = '明信片都看完了！';
+    postcardHint.remove();
     scrollHint.classList.remove('is-waiting');
     // 組員區（菜籃目錄和信件）這時才出現
     if (membersSection && membersSection.classList.contains('is-locked')) {
       membersSection.classList.remove('is-locked');
       membersSection.classList.add('is-revealing');
+      // 通知菜籃與信件重新開始觀察（藏起來時瀏覽器不會通知它們進入畫面）
+      document.dispatchEvent(new Event('members-revealed'));
     }
     // 用鍵盤操作的人，焦點接著移到「往下認識組員」，不會不見
     if (hadFocus) scrollHint.focus({ preventScroll: true });
@@ -253,6 +257,13 @@ if (basketBoard && !reduceMotion && 'IntersectionObserver' in window) {
   }, { threshold: 0.5 });
 
   boardObserver.observe(basketBoard);
+
+  // 組員區從藏起來變成顯示時，重新觀察一次
+  document.addEventListener('members-revealed', () => {
+    if (!basketBoard.classList.contains('is-waiting')) return;
+    boardObserver.unobserve(basketBoard);
+    boardObserver.observe(basketBoard);
+  });
 }
 
 // -----------------------------------------
@@ -303,13 +314,34 @@ if (letters.length > 0 && !reduceMotion && 'IntersectionObserver' in window) {
     letter.addEventListener('focusin', () => openLetter(letter), { once: true });
   });
 
+  // 組員區從藏起來變成顯示時，還沒打開的信重新觀察一次
+  document.addEventListener('members-revealed', () => {
+    letters.forEach((letter) => {
+      if (!letter.classList.contains('is-waiting')) return;
+      const front = letter.querySelector('.letter-front');
+      letterObserver.unobserve(front);
+      letterObserver.observe(front);
+    });
+  });
+
+  // 把已經打開的信闔回去（不播動畫），重新等捲到時再打開一次
+  const closeLetter = (letter) => {
+    letter.classList.remove('is-opening', 'is-sliding');
+    letter.style.removeProperty('--drop');
+    letter.classList.add('is-waiting');
+    letterObserver.observe(letter.querySelector('.letter-front'));
+  };
+
   // 菜籃目錄：跳到某封信之前，先把它前面的信都直接打開，
-  // 避免之後往上捲時，前面的信才撐開、把畫面往下推
+  // 避免之後往上捲時，前面的信才撐開、把畫面往下推。
+  // 那封信如果已經打開過，先闔回去，跳過去後會再播一次打開的動畫
   document.querySelectorAll('.basket-link').forEach((link) => {
     link.addEventListener('click', () => {
       const target = document.querySelector(link.getAttribute('href'));
       const targetIndex = letters.indexOf(target);
+      if (targetIndex < 0) return;
       letters.slice(0, targetIndex).forEach(openLetterNow);
+      if (!target.classList.contains('is-waiting')) closeLetter(target);
     });
   });
 }

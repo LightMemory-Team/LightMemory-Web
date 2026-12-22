@@ -1010,14 +1010,38 @@ a.footer-pill:hover {
 }
 
 /* 明信片下方的小提示：「點一下明信片，看下一張」 */
+/* 點擊提示：綠底白字的膠囊，只有手指圖示和「點擊 click」；手指一直輕點，讓人知道明信片可以點 */
 .postcard-hint {
-  min-height: 1.6em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 48px;
   margin: calc(var(--space-2) * -1) 0 0;
-  color: var(--text-sub);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--card);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
   text-align: center;
 }
+
+.postcard-hint-icon {
+  font-size: 1.75rem;
+  animation: hint-tap 1.4s ease-in-out infinite;
+}
+
+@keyframes hint-tap {
+  0%, 60%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(4px) scale(0.88);
+  }
+}
+
 
 /* 三張都疊好後才出現的「往下認識組員」：
    只是提示可以往下捲，不做成按鈕；文字在上、箭頭在下 */
