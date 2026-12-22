@@ -6,7 +6,7 @@
 
 - 只用純 HTML、CSS、JavaScript，直接用瀏覽器就能跑。
 - **不使用**任何框架、CSS 函式庫、套件管理或打包工具（例如 React、Vue、Tailwind、Bootstrap、jQuery、npm、Vite）。
-- 外部資源只允許 Google Fonts（Noto Sans TC、Material Symbols）。要加其他外部資源前先問。
+- 外部資源只允許 Google Fonts（Noto Serif TC、Material Symbols）。要加其他外部資源前先問。
 
 ## 頁面（學校規定，檔名與必要內容不能改）
 

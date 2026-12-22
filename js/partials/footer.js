@@ -60,7 +60,7 @@
           <!-- 郵戳下方：資訊膠囊 -->
           <div class="footer-meta">
             <ul class="meta-row">
-              <li><span class="footer-pill">字體：Noto Sans TC</span></li>
+              <li><span class="footer-pill">字體：Noto Serif TC</span></li>
               <li><span class="footer-pill">技術：HTML・CSS・JavaScript</span></li>
               <li><span class="footer-pill">最後更新：2026 年 12 月</span></li>
             </ul>
