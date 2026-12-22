@@ -25,6 +25,18 @@
   --envelope-edge: rgb(90 60 20 / 0.22); /* 信封摺邊的陰影 */
   --paper-shadow: rgb(30 30 30 / 0.12);  /* 信紙浮在信封上的陰影 */
   --airmail-amber: #d98b3a;   /* 明信片航空信條紋的暖橘，只當裝飾，不放文字 */
+  /* 航空信斜條紋：明信片與組員卡片的外框共用 */
+  --airmail-stripes: repeating-linear-gradient(
+    -45deg,
+    var(--green) 0 14px,
+    var(--bg) 14px 22px,
+    var(--airmail-amber) 22px 36px,
+    var(--bg) 36px 44px
+  );
+  --letter-inside: #ddd5c3;   /* 組員信封（米白）：內側（最深） */
+  --letter-flap: #e6dfcf;     /* 組員信封：封蓋 */
+  --letter-front: #eee8db;    /* 組員信封：前面左右兩片 */
+  --letter-bottom: #f5f1e8;   /* 組員信封：前面下方那片（最亮） */
 
   /* 間距：只用這幾個值 */
   --space-1: 8px;
@@ -887,13 +899,7 @@ a.footer-pill:hover {
   border-radius: 6px;
   background:
     linear-gradient(var(--bg), var(--bg)) padding-box,
-    repeating-linear-gradient(
-      -45deg,
-      var(--green) 0 14px,
-      var(--bg) 14px 22px,
-      var(--airmail-amber) 22px 36px,
-      var(--bg) 36px 44px
-    ) border-box;
+    var(--airmail-stripes) border-box;
   box-shadow: 0 8px 28px var(--paper-shadow);
 }
 
@@ -1101,24 +1107,122 @@ a.footer-pill:hover {
   list-style: none;
 }
 
+/* 一封信：卡片插在打開的信封裡，信封顏色跟 footer 一樣
+   --tilt：整封信歪的角度（桌機才有）
+   --back：信封背面的高度，--flap：封蓋的高度，--pocket：前面口袋的高度 */
 .letter {
-  /* --tilt：卡片歪的角度，桌機才會有 */
   --tilt: 0deg;
+  --back: 280px;
+  --flap: 110px;
+  --pocket: 200px;
   position: relative;
   width: 100%;
+  padding: 0 12px;
+  transform: rotate(var(--tilt));
+  /* 只裁掉下緣：卡片收進信封時，超出信封底部的部分不要露出來 */
+  clip-path: inset(-80px -80px 0 -80px);
 }
 
-/* 組員卡片：照 App 動態牆貼文的樣子，白底、大圓角 */
+/* 組員卡片（信紙）：版面照 App 動態牆貼文，外框跟明信片一樣是航空信斜條紋 */
 .member-card {
   position: relative;
+  z-index: 1;
   padding: var(--space-3);
-  /* 底部多留一段空白，之後信封的前片只會蓋到這裡 */
-  padding-bottom: var(--space-5);
-  border-radius: var(--radius-card);
-  background: var(--card);
+  /* 底部留空給信封口袋蓋住，不會蓋到文字；
+     卡片底部再往上收一點，不會從信封下緣露出條紋 */
+  padding-bottom: var(--pocket);
+  margin-bottom: var(--space-3);
+  border: 12px solid transparent;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--airmail-stripes) border-box;
   /* 跟 footer 信紙一樣的淡陰影，像一張浮起來的紙 */
   box-shadow: 0 8px 28px var(--paper-shadow);
-  transform: rotate(var(--tilt));
+}
+
+/* ---------- 信封（純裝飾） ---------- */
+.letter-envelope {
+  pointer-events: none;
+}
+
+/* 信封背面（內側） */
+.letter-back {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--back);
+  border-radius: 0 0 12px 12px;
+  background: var(--letter-inside);
+  box-shadow: 0 6px 18px var(--paper-shadow);
+}
+
+/* 封蓋：打開時是背面上緣往上翻的三角形，藏在卡片後面 */
+.letter-flap {
+  position: absolute;
+  right: 0;
+  bottom: var(--back);
+  left: 0;
+  height: var(--flap);
+  background: var(--letter-flap);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform-origin: bottom center;
+}
+
+/* 前面的口袋，疊在卡片上面；陰影讓摺邊看得出來 */
+.letter-front {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--pocket);
+  filter: drop-shadow(0 -2px 3px var(--envelope-edge));
+}
+
+/* 左右兩片從上角往中間摺 */
+.letter-front::before,
+.letter-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.letter-front::before {
+  background: var(--letter-front);
+  clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 下方那片從底部往上摺，顏色最亮 */
+.letter-front::after {
+  background: var(--letter-bottom);
+  clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+}
+
+/* ---------- 信封打開的動畫（class 由 js/main.js 加上與移除） ---------- */
+
+/* 還沒打開：封蓋闔上、蓋在最上面；卡片收在信封裡看不到 */
+.letter.is-waiting .letter-flap {
+  z-index: 3;
+  transform: perspective(600px) rotateX(180deg);
+}
+
+.letter.is-waiting .member-card {
+  opacity: 0;
+  transform: translateY(calc(100% - var(--back))) scale(0.94);
+}
+
+/* 打開中：封蓋先翻開，卡片接著從信封裡彈出來 */
+.letter.is-opening .letter-flap {
+  transition: transform 450ms ease-in-out;
+}
+
+.letter.is-opening .member-card {
+  transition:
+    opacity 400ms ease-out 300ms,
+    transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 300ms;
 }
 
 /* 上方：照片在左，姓名、學號在右 */
@@ -1216,7 +1320,11 @@ a.footer-pill:hover {
   }
 
   .letter {
-    max-width: 600px;
+    --back: 420px;
+    --flap: 160px;
+    --pocket: 300px;
+    max-width: 620px;
+    padding: 0 16px;
   }
 
   .letter:nth-child(odd) {
@@ -1236,7 +1344,7 @@ a.footer-pill:hover {
 
   .member-card {
     padding: var(--space-4);
-    padding-bottom: var(--space-5);
+    padding-bottom: var(--pocket);
   }
 
   .member-photo {
