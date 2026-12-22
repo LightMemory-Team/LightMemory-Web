@@ -1171,6 +1171,11 @@ a.footer-pill:hover {
   margin: 0 0 var(--space-3);
 }
 
+/* 心得分成好幾段時，段落之間靠近一點 */
+.member-note:has(+ .member-note) {
+  margin-bottom: var(--space-1);
+}
+
 /* 圓角小標籤：照 App 貼文下方的「分享」標籤 */
 .chip {
   display: inline-flex;
