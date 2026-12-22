@@ -1201,6 +1201,30 @@ a.footer-pill:hover {
   clip-path: polygon(0 100%, 50% 52%, 100% 100%);
 }
 
+/* 郵戳：每個人一種蔬果，貼在口袋三片交會的地方 */
+.letter-seal {
+  --seal: 72px;
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--pocket) * 0.5 - var(--seal) / 2);
+  left: 50%;
+  width: var(--seal);
+  height: var(--seal);
+  margin-left: calc(var(--seal) / -2);
+  filter: drop-shadow(0 2px 3px var(--envelope-edge));
+  transform: rotate(-8deg);
+}
+
+.letter:nth-child(even) .letter-seal {
+  transform: rotate(8deg);
+}
+
+@media (min-width: 1024px) {
+  .letter-seal {
+    --seal: 96px;
+  }
+}
+
 /* ---------- 信封打開的動畫（class 由 js/main.js 加上與移除） ---------- */
 
 /* 還沒打開：封蓋闔上、蓋在最上面；卡片收在信封裡看不到 */
@@ -1242,6 +1266,8 @@ a.footer-pill:hover {
   height: 88px;
   border-radius: var(--radius-item);
   object-fit: cover;
+  /* 照片都是直的：往上對齊一點，裁成方形時不會切到臉 */
+  object-position: center 25%;
 }
 
 /* 還沒有照片時的淺綠方塊，尺寸跟照片一樣 */
