@@ -20,8 +20,8 @@
 
         <!-- 信紙 -->
         <div class="footer-panel">
-          <!-- 左上：郵戳（圓形日戳加右邊的波浪銷印線，用 SVG 濾鏡做出墨水不均的效果） -->
-          <a class="footer-postmark" href="index.html" aria-label="A04 畢業專題 2026，回到專題簡介">
+          <!-- 左上：郵戳（圓形日戳加右邊的波浪銷印線，用 SVG 濾鏡做出墨水不均的效果）；點一下會噴出蔬果 -->
+          <button class="footer-postmark" type="button" aria-label="A04 畢業專題 2026 郵戳，點一下會噴出蔬果">
             <svg class="postmark-svg" viewBox="0 0 204 120" aria-hidden="true" focusable="false">
               <defs>
                 <filter id="postmark-ink" x="-5%" y="-5%" width="110%" height="110%">
@@ -55,7 +55,7 @@
                 </g>
               </g>
             </svg>
-          </a>
+          </button>
 
           <!-- 郵戳下方：資訊膠囊 -->
           <div class="footer-meta">

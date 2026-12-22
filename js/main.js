@@ -137,6 +137,88 @@ if (siteFooter && hasMouse && !reduceMotion) {
 }
 
 // -----------------------------------------
+// footer：點郵戳噴出蔬果
+// 從郵戳中心往上噴出一把蔬果，飛出去後受重力往下掉、淡出，播完就移除。
+// 開了「減少動態效果」時不飛，改成蔬果在郵戳周圍淡入淡出。
+// -----------------------------------------
+const postmark = document.querySelector('.footer-postmark');
+
+if (postmark && 'animate' in Element.prototype) {
+  // 組員頁用的六張蔬果圖，每個隨機挑，每次噴出來的組合都不一樣
+  const produceImages = ['apple', 'cabbage', 'fish', 'fried-egg', 'orange', 'tomato']
+    .map((name) => `images/${name}.png`);
+  const burstCount = 14;   // 一次噴幾個
+  const maxOnScreen = 60;  // 連點時畫面上最多幾個，避免太多
+  let preloaded = false;
+
+  // 滑鼠移到郵戳上（或用 Tab 移到）時先載入圖片，第一次點就看得到
+  const preload = () => {
+    if (preloaded) return;
+    preloaded = true;
+    produceImages.forEach((src) => { new Image().src = src; });
+  };
+  postmark.addEventListener('pointerenter', preload);
+  postmark.addEventListener('focus', preload);
+
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  postmark.addEventListener('click', () => {
+    preload();
+    if (document.querySelectorAll('.produce-burst').length > maxOnScreen) return;
+
+    // 郵戳像蓋章一樣壓一下
+    if (!reduceMotion) {
+      postmark.animate([
+        { transform: 'rotate(-6deg) scale(1)' },
+        { transform: 'rotate(-6deg) scale(0.9)' },
+        { transform: 'rotate(-6deg) scale(1.06)' },
+        { transform: 'rotate(-6deg) scale(1)' },
+      ], { duration: 360, easing: 'ease-out' });
+    }
+
+    // 從圓形日戳的中心噴出（日戳在郵戳的左邊）
+    const rect = postmark.getBoundingClientRect();
+    const originX = rect.left + rect.width * 0.3;
+    const originY = rect.top + rect.height / 2;
+
+    for (let i = 0; i < burstCount; i += 1) {
+      const size = Math.round(random(30, 48));
+      const piece = document.createElement('img');
+      piece.className = 'produce-burst';
+      piece.src = produceImages[Math.floor(Math.random() * produceImages.length)];
+      piece.alt = '';
+      piece.setAttribute('aria-hidden', 'true');
+      piece.width = size;
+      piece.height = size;
+      piece.style.left = `${originX - size / 2}px`;
+      piece.style.top = `${originY - size / 2}px`;
+      document.body.append(piece);
+
+      let animation;
+      if (reduceMotion) {
+        // 不移動：在郵戳周圍淡入再淡出
+        const angle = (i / burstCount) * Math.PI * 2;
+        piece.style.transform = `translate(${Math.cos(angle) * 90}px, ${Math.sin(angle) * 60}px)`;
+        animation = piece.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 900 });
+      } else {
+        // 往上噴成一個扇形（角度 -160° 到 -20°），再受重力往下掉
+        const angle = random(-160, -20) * (Math.PI / 180);
+        const distance = random(110, 230);
+        const peakX = Math.cos(angle) * distance;
+        const peakY = Math.sin(angle) * distance;
+        const spin = random(-360, 360);
+        animation = piece.animate([
+          { transform: 'translate(0, 0) scale(0.3) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${peakX}px, ${peakY}px) scale(1) rotate(${spin * 0.5}deg)`, opacity: 1, offset: 0.4 },
+          { transform: `translate(${peakX * 1.35}px, ${peakY + random(160, 260)}px) scale(0.9) rotate(${spin}deg)`, opacity: 0 },
+        ], { duration: random(1000, 1400), easing: 'cubic-bezier(0.25, 0.6, 0.45, 1)' });
+      }
+      animation.addEventListener('finish', () => piece.remove());
+    }
+  });
+}
+
+// -----------------------------------------
 // footer：捲動到 footer 時，信紙從信封裡滑出來
 // 先把還在畫面下方的信紙收進信封（加上 is-tucked），出現在畫面上再移除。
 // 沒有 JS、開了「減少動態效果」、或一進頁面就看得到 footer 時，信紙直接攤開。

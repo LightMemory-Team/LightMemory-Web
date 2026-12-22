@@ -572,8 +572,13 @@ main {
 .footer-postmark {
   display: block;
   width: 204px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--green);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
   mix-blend-mode: multiply;
   opacity: 0.88;
   transform: rotate(-6deg);
@@ -583,6 +588,18 @@ main {
 .footer-postmark:hover {
   opacity: 1;
   transform: rotate(-6deg) scale(1.04);
+}
+
+/* 按下去時像蓋章一樣壓一下 */
+.footer-postmark:active {
+  transform: rotate(-6deg) scale(0.95);
+}
+
+/* 點郵戳噴出的蔬果（由 js/main.js 產生、播完就移除） */
+.produce-burst {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
 }
 
 .postmark-svg {
