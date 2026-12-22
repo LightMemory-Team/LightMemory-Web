@@ -7,6 +7,16 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // -----------------------------------------
+  // 組員介紹頁：滾動吸附的停靠點
+  // 捲動和吸附的邏輯在 js/main.js，這裡只告訴它組員頁要停在哪裡：
+  // 標題「認識我們」、菜籃木板、6 位組員的姓名，停在 header 下方。
+  // 手機和平板由 css/team.css 的 scroll-snap 處理。
+  // -----------------------------------------
+  document.querySelectorAll('#page-title, .basket, .member-name').forEach((element) => {
+    element.dataset.snap = '';
+  });
+
+  // -----------------------------------------
   // 組員介紹頁：專題明信片，點一下疊上下一張；三張看完才出現組員區
   // 第 1 張進頁面時自己飛進來，之後每點一下多疊一張；
   // 三張都疊好後，才出現「往下認識組員」。捲動不會被鎖住。

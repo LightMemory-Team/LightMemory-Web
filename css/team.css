@@ -28,14 +28,6 @@
   --gingham: rgb(127 176 143 / 0.14);   /* 組員介紹頁：野餐格紋布的綠色條紋 */
 }
 
-/* 頁內共用的 SVG 圖形，本身不佔空間 */
-.svg-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 /* ---------- 第一個畫面：專題明信片 ---------- */
 .postcards {
   display: flex;
@@ -118,7 +110,7 @@
   box-shadow: 0 8px 28px var(--paper-shadow);
 }
 
-/* 左半（手機在上面）：照片，郵戳蓋在左上角 */
+/* 左半（手機在上面）：照片 */
 .postcard-photo {
   position: relative;
 }
@@ -132,6 +124,12 @@
   object-fit: cover;
 }
 
+/* 第 2 張（慶功宴）是直的照片，裁成橫的時預設會切掉上面的人頭，
+   改成從照片上方開始取景 */
+.postcard:nth-child(2) .postcard-photo img {
+  object-position: center 30%;
+}
+
 /* 還沒有照片時的淺綠方塊 */
 .photo-placeholder {
   display: grid;
@@ -143,13 +141,14 @@
   text-align: center;
 }
 
-/* 郵戳：跟 footer 同一個設計，multiply 讓墨水像印在照片上 */
+/* 郵戳：跟 footer 同一個設計，蓋在說明區右下角的空白處。
+   margin-top: auto 把它推到最下面，align-self: flex-end 靠右；
+   multiply 讓墨水像印在紙上 */
 .postcard-postmark {
-  position: absolute;
-  top: -22px;
-  left: -18px;
-  width: 150px;
+  align-self: flex-end;
+  width: 120px;
   height: auto;
+  margin-top: auto;
   overflow: visible;
   color: var(--green);
   mix-blend-mode: multiply;
@@ -311,6 +310,10 @@
 
   .postcard-caption {
     font-size: 1.25rem;
+  }
+
+  .postcard-postmark {
+    width: 150px;
   }
 
   .postcards-intro h1 {
@@ -934,4 +937,12 @@
     right: var(--space-4);
     bottom: var(--space-4);
   }
+}
+
+/* 滾動吸附的停靠點（data-snap 由 js/team.js 加上）：
+   手機、平板與「減少動態效果」時用 CSS 吸附，頂端停在 header 下方，再留一點空隙。
+   電腦上由 js/main.js 的慣性滾動處理（那時 CSS 的吸附會關掉） */
+[data-snap] {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--space-2);
 }
