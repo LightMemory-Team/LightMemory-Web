@@ -92,6 +92,314 @@ a {
 }
 
 /* =========================================
+   Header
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+}
+
+/* 跳到主要內容：平常藏起來，用 Tab 鍵時才出現 */
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 1;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-1) var(--space-2);
+}
+
+/* 左邊的 logo 與名稱 */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.brand-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand-sub {
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* 手機版三條線按鈕 */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.menu-toggle:hover {
+  color: var(--green-dark);
+}
+
+/* 手機版：選單平常收起來，按下三條線才展開 */
+.site-nav {
+  display: none;
+  flex-basis: 100%;
+}
+
+.menu-toggle[aria-expanded="true"] + .site-nav {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+/* 選單文字：右下角藏一根紅蘿蔔，滑過時才彈出來 */
+.nav-text {
+  position: relative;
+}
+
+.nav-text::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 12px);
+  left: calc(100% - 3px);
+  width: 20px;
+  height: 20px;
+  background: url("../images/carrot.png") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.4) rotate(-40deg);
+  transform-origin: 20% 80%;
+  transition:
+    opacity 150ms ease-out,
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 滑過或用 Tab 移到選單時：文字變綠、紅蘿蔔彈出 */
+.nav-link:hover,
+.nav-link:focus-visible,
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  color: var(--green);
+}
+
+.nav-link:hover .nav-text::after,
+.nav-link:focus-visible .nav-text::after,
+.dropdown-link:hover .nav-text::after,
+.dropdown-link:focus-visible .nav-text::after {
+  opacity: 1;
+  transform: scale(1) rotate(-10deg);
+}
+
+/* 目前所在的頁面：綠色粗體，紅蘿蔔一直留著 */
+.nav-link[aria-current="page"],
+.dropdown-toggle.is-current,
+.dropdown-link[aria-current="page"] {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.nav-link[aria-current="page"] .nav-text::after,
+.dropdown-toggle.is-current .nav-text::after,
+.dropdown-link[aria-current="page"] .nav-text::after {
+  opacity: 1;
+  transform: scale(1) rotate(-10deg);
+}
+
+/* 「系統展示」文字和箭頭之間留空，紅蘿蔔才不會壓到箭頭 */
+.dropdown-toggle .nav-text {
+  margin-right: 14px;
+}
+
+.dropdown-toggle .material-symbols-outlined {
+  font-size: 1.25rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.dropdown-toggle[aria-expanded="true"] .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+/* 手機版：子選單在「系統展示」下方往內縮排展開 */
+.dropdown-menu {
+  display: none;
+  margin: 0;
+  padding: 4px 0 4px var(--space-3);
+  list-style: none;
+}
+
+.dropdown-toggle[aria-expanded="true"] + .dropdown-menu {
+  display: block;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-item);
+  color: var(--text);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+/* 沒有 JS 時的備用連結 */
+.noscript-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 平板以上：選單橫排，子選單變成浮動的下拉框 */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-wrap: nowrap;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    flex-basis: auto;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
+
+  .nav-link {
+    width: auto;
+    min-height: 44px;
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    min-width: 180px;
+    padding: var(--space-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-item);
+    background: var(--card);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms;
+  }
+
+  /* 補上按鈕和下拉框之間的空隙，滑鼠移過去時選單才不會消失 */
+  .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--space-1);
+  }
+
+  .dropdown-toggle[aria-expanded="true"] + .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* 有滑鼠的裝置：滑過「系統展示」就打開 */
+@media (min-width: 768px) and (hover: hover) {
+  .nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-dropdown:hover .dropdown-toggle .material-symbols-outlined {
+    transform: rotate(180deg);
+  }
+}
+
+/* =========================================
    尊重「減少動態效果」設定
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
