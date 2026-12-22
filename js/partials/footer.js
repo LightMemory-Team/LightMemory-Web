@@ -83,7 +83,9 @@
                 <span class="credit-popup" aria-hidden="true"></span>
               </span>
             </span>
-            <span class="credit-team">罩亮你的心</span>
+            <span class="credit-team">
+              <img class="team-icon" src="images/light.png" width="22" height="22" alt="">罩亮你的心
+            </span>
           </p>
         </div>
 
@@ -91,8 +93,10 @@
       </div>
 
       <p class="footer-copy">
-        © 2026 A04 憶智防線 LightMemory<br>
-        背景畫作：梵谷《麥田與柏樹》（1889），<a href="https://www.metmuseum.org/art/collection/search/436535" target="_blank" rel="noreferrer">大都會藝術博物館</a>開放資料
+        © 2026 A04 憶智防線 LightMemory powered by 罩亮你的心<br>
+        background image：梵谷《麥田與柏樹》（1889），<a href="https://www.metmuseum.org/art/collection/search/436535" target="_blank" rel="noreferrer">大都會藝術博物館</a>開放資料<br>
+        <!-- Flaticon 免費圖示規定要註明作者與出處 -->
+        icons：<span lang="en">Magnific、Darius Dan、justicon</span>／<a href="https://www.flaticon.com" target="_blank" rel="noreferrer" lang="en">Flaticon</a>
       </p>
     </footer>
   `;

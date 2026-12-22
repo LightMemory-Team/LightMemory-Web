@@ -674,8 +674,18 @@ main {
   transform: translate(-50%, 0) rotate(0deg);
 }
 
+/* 組名「罩亮你的心」：左邊放燈泡小圖，和文字垂直置中 */
 .credit-team {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.team-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
 }
 
 /* ---------- 資訊膠囊 ---------- */
