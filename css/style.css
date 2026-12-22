@@ -1,0 +1,105 @@
+/* =========================================
+   設計變數：顏色、間距、圓角、寬度都從這裡取
+   ========================================= */
+:root {
+  /* 顏色 */
+  --green: #2e6342;       /* 主色：按鈕、連結、標題 */
+  --green-dark: #234d33;  /* 滑過按鈕、淺綠底上的文字 */
+  --green-soft: #7fb08f;  /* 裝飾、漸層 */
+  --green-pale: #e3ede5;  /* 淺綠區塊底色 */
+  --bg: #f7f6f1;          /* 頁面底色（米白） */
+  --card: #ffffff;        /* 卡片底色 */
+  --text: #1e1e1e;        /* 內文 */
+  --text-sub: #595959;    /* 次要文字 */
+  --line: #e4e2da;        /* 分隔線、卡片邊框 */
+  --error: #b3261e;       /* 錯誤訊息 */
+  --amber-bg: #fdebd3;    /* 點數、小標籤的底色 */
+  --amber-text: #8a4b0f;  /* 暖橘底上的文字 */
+  --gold: #ffb300;        /* 只用在勳章等圖示，不放文字 */
+  --dot: #dcdad0;         /* footer 面板的點點底紋 */
+  --header-bg: rgb(247 246 241 / 0.88); /* header 半透明米白，捲動時透出底下內容 */
+
+  /* 間距：只用這幾個值 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+
+  /* 圓角 */
+  --radius-card: 24px;
+  --radius-item: 18px;    /* 卡片裡的項目、聊天泡泡 */
+  --radius-pill: 999px;
+
+  /* 寬度 */
+  --width-page: 1120px;   /* 頁面內容最寬 */
+  --width-text: 36em;     /* 長段文字最寬，約 36 個中文字 */
+
+  /* 動態：仿 glossar 的彈性曲線 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   基本設定
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--green);
+}
+
+/* 鍵盤操作時的焦點外框，不要拿掉 */
+:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+/* 只給螢幕閱讀器念的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 桌機內文放大一點 */
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+/* =========================================
+   尊重「減少動態效果」設定
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
