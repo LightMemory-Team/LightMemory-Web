@@ -345,3 +345,30 @@ if (letters.length > 0 && !reduceMotion && 'IntersectionObserver' in window) {
     });
   });
 }
+
+// -----------------------------------------
+// 回到頂端：捲超過一個畫面才出現，點了平滑捲回最上面
+// 沒有 JS 時按鈕一直都在，點了照樣跳到主要內容最上方
+// -----------------------------------------
+const backToTop = document.querySelector('.back-to-top');
+
+if (backToTop) {
+  const toggleBackToTop = () => {
+    backToTop.classList.toggle('is-hidden', window.scrollY < window.innerHeight);
+  };
+
+  toggleBackToTop();
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+
+  backToTop.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+    // 用鍵盤的人，焦點移到頁面標題，下一次按 Tab 從頁首開始
+    const pageTitle = document.querySelector('h1');
+    if (pageTitle) {
+      pageTitle.setAttribute('tabindex', '-1');
+      pageTitle.focus({ preventScroll: true });
+    }
+  });
+}

@@ -1565,6 +1565,56 @@ a.footer-pill:hover {
   }
 }
 
+/* ---------- 回到頂端：固定在右下角的圓形按鈕，只有箭頭 ---------- */
+.back-to-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 50; /* 在信件上面、header 下面 */
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--card);
+  box-shadow: 0 6px 16px var(--paper-shadow);
+  text-decoration: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out),
+    visibility 250ms,
+    background-color 200ms ease;
+}
+
+.back-to-top .material-symbols-outlined {
+  font-size: 1.75rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+/* 滑過：底色變深，箭頭往上提一點 */
+.back-to-top:hover {
+  background: var(--green-dark);
+}
+
+.back-to-top:hover .material-symbols-outlined {
+  transform: translateY(-3px);
+}
+
+/* is-hidden 只有 JS 會加：還在第一個畫面時先藏起來 */
+.back-to-top.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .back-to-top {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
 /* =========================================
    尊重「減少動態效果」設定
    ========================================= */
