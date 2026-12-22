@@ -1083,6 +1083,171 @@ a.footer-pill:hover {
   }
 }
 
+/* ---------- 組員介紹：每人一封信 ---------- */
+.members {
+  padding: var(--space-5) var(--space-2) 0;
+  /* 卡片歪斜時不要撐出左右捲動 */
+  overflow-x: clip;
+  /* 點「往下認識組員」跳過來時，不要被 sticky header 擋住 */
+  scroll-margin-top: 65px;
+}
+
+.letter-list {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.letter {
+  /* --tilt：卡片歪的角度，桌機才會有 */
+  --tilt: 0deg;
+  position: relative;
+  width: 100%;
+}
+
+/* 組員卡片：照 App 動態牆貼文的樣子，白底、大圓角 */
+.member-card {
+  position: relative;
+  padding: var(--space-3);
+  /* 底部多留一段空白，之後信封的前片只會蓋到這裡 */
+  padding-bottom: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  /* 跟 footer 信紙一樣的淡陰影，像一張浮起來的紙 */
+  box-shadow: 0 8px 28px var(--paper-shadow);
+  transform: rotate(var(--tilt));
+}
+
+/* 上方：照片在左，姓名、學號在右 */
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.member-head > div {
+  min-width: 0;
+}
+
+.member-photo {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-item);
+  object-fit: cover;
+}
+
+/* 還沒有照片時的淺綠方塊，尺寸跟照片一樣 */
+.member-photo.photo-placeholder {
+  aspect-ratio: 1;
+  padding: var(--space-1);
+}
+
+.member-name {
+  margin: 0;
+  color: var(--green);
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+/* 系級學號：姓名下方的副標 */
+.member-id {
+  margin: 4px 0 0;
+  color: var(--green-dark);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.member-intro {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.member-note {
+  margin: 0 0 var(--space-3);
+}
+
+/* 圓角小標籤：照 App 貼文下方的「分享」標籤 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.chip-link:hover {
+  background: var(--green);
+  color: var(--card);
+}
+
+.chip-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* 平板：卡片置中，不要太寬 */
+@media (min-width: 768px) {
+  .letter {
+    max-width: 560px;
+    justify-self: center;
+  }
+}
+
+/* 桌機：左右交錯，像信件散落在桌上 */
+@media (min-width: 1024px) {
+  .members {
+    padding-top: var(--space-6);
+  }
+
+  .letter {
+    max-width: 600px;
+  }
+
+  .letter:nth-child(odd) {
+    --tilt: -1.5deg;
+    justify-self: start;
+  }
+
+  .letter:nth-child(even) {
+    --tilt: 1.5deg;
+    justify-self: end;
+  }
+
+  /* 上下兩封稍微重疊一點，比較像隨手放的信 */
+  .letter + .letter {
+    margin-top: calc(var(--space-5) * -1);
+  }
+
+  .member-card {
+    padding: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  .member-photo {
+    width: 112px;
+    height: 112px;
+  }
+
+  .member-name {
+    font-size: 2.25rem;
+  }
+
+  .member-intro {
+    font-size: 1.5rem;
+  }
+}
+
 /* =========================================
    尊重「減少動態效果」設定
    ========================================= */
