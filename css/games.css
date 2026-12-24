@@ -1,0 +1,1164 @@
+/* =========================================
+   遊戲系統展示頁（system02.html）專用樣式
+   只有 system02.html 載入，要放在 css/style.css 之後。
+   共用的顏色、間距、圓角、寬度變數都在 style.css 的 :root；
+   這裡只補充本頁才會用到的輔助色變數。
+   「減少動態效果」已在 style.css 全站處理，此檔自動生效。
+   ========================================= */
+
+:root {
+  --route-band: #d4e3d7;
+  /* 情境路線柔和曲線的底帶淺綠 */
+  --tag-bg: #cde0d1;
+  /* 淺綠區塊上的能力標籤底色 */
+  --phone-screen: #fbfbf8;
+  /* 手機外框內的螢幕微米白底 */
+  --phone-shadow: rgb(35 77 51 / 0.1);
+  /* 手機外框的輕微立體感陰影 */
+  --step-hover: rgb(255 255 255 / 0.55);
+  /* 滑過未選中步驟時的微亮底 */
+  --step-num-bg: #c6dacb;
+  /* 未選中步驟的編號圓底 */
+  --branch-stay-bg: #eef4ef;
+  /* DDA 維持微調分流底色 */
+}
+
+/* =========================================
+   共用容器與進場淡入
+   ========================================= */
+.games-container {
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+.reveal {
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.reveal.is-waiting {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* =========================================
+   第一區：頁面標題與五款遊戲情境路線
+   ========================================= */
+.games-hero {
+  padding: var(--space-5) 0 var(--space-3);
+}
+
+.games-header {
+  max-width: var(--width-text);
+  margin: 0 auto var(--space-4);
+  text-align: center;
+}
+
+.games-header h1 {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.games-subtitle {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* ---------- 情境路線：手機版先排成俐落的雙欄／置中換行 ---------- */
+.route-track {
+  position: relative;
+  margin-bottom: var(--space-3);
+}
+
+/* 桌機與平板才顯示橫向柔和波浪曲線 */
+.route-curve {
+  display: none;
+}
+
+.route-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-item {
+  flex: 0 0 calc(33.333% - var(--space-1));
+  min-width: 102px;
+}
+
+.route-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-1) 4px;
+  border-radius: var(--radius-item);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out);
+}
+
+.route-node:hover {
+  transform: translateY(-3px);
+}
+
+.route-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border: 2px solid var(--green-soft);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--green);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    transform 220ms var(--ease-out),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.route-node:hover .route-badge {
+  border-color: var(--green);
+  transform: scale(1.08);
+}
+
+.route-node.is-active .route-badge {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--card);
+  transform: scale(1.06);
+}
+
+.route-name {
+  color: var(--green-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.route-ability {
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* ---------- 遊戲圖示快速切換列 ---------- */
+.game-tab-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 手機版最後一個項目橫跨兩欄，排列對稱 */
+.game-tab-list li:last-child {
+  grid-column: 1 / -1;
+}
+
+.game-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 10px var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-item);
+  background: var(--card);
+  color: var(--green-dark);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.game-tab-icon {
+  color: var(--green);
+  font-size: 1.5rem;
+  transition: color 200ms ease;
+}
+
+.game-tab:hover {
+  border-color: var(--green-soft);
+  background: var(--green-pale);
+  transform: translateY(-2px);
+}
+
+.game-tab.is-active {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--card);
+}
+
+.game-tab.is-active .game-tab-icon {
+  color: var(--card);
+}
+
+/* =========================================
+   第二區：互動式遊戲展示區
+   ========================================= */
+.game-showcase {
+  padding: 0 0 var(--space-5);
+}
+
+/* 無 JS 時：五款遊戲依序展開，每款之間留出清楚間距 */
+.showcase-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.game-panel {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--green-pale);
+}
+
+/* 啟用 JS 互動模式後：只顯示目前選中的遊戲，並加上柔和淡入 */
+.showcase-stage.is-interactive {
+  display: block;
+}
+
+.showcase-stage.is-interactive .game-panel {
+  display: none;
+}
+
+.showcase-stage.is-interactive .game-panel.is-active {
+  display: block;
+  animation: panelFadeIn 320ms var(--ease-out);
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 面板頂部：左側能力標籤、右側遊戲序號 */
+.panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.ability-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-bg);
+  color: var(--green-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ability-tag .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+.game-counter {
+  color: var(--text-sub);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* 主內容區：手機上下排列，桌機左右分欄 */
+.panel-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* ---------- 左側：手機外框與操作截圖 ---------- */
+.phone-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.phone-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 290px;
+  padding: 12px 12px 14px;
+  border: 7px solid var(--green-dark);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: 0 12px 28px var(--phone-shadow);
+}
+
+.phone-screen-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  flex: none;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto 8px;
+  border-radius: var(--radius-pill);
+  background: var(--green-dark);
+  opacity: 0.75;
+}
+
+/* 直向手機框：市場買菜、整理菜籃、冰箱清點 */
+.phone-frame.is-portrait {
+  max-width: 280px;
+}
+
+.phone-frame.is-portrait .phone-media {
+  aspect-ratio: 9 / 17;
+}
+
+/* 橫向手機框：來去菜市場、料理準備 */
+.phone-frame.is-landscape {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  max-width: 460px;
+  padding: 10px 12px 10px 8px;
+  border-radius: 26px;
+}
+
+.phone-frame.is-landscape .phone-notch {
+  align-self: center;
+  width: 5px;
+  height: 40px;
+  margin: 0;
+}
+
+.phone-frame.is-landscape .phone-media {
+  aspect-ratio: 16 / 9;
+}
+
+.phone-header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 無 JS 時：所有步驟畫面依序顯示，方便閱讀 */
+.phone-viewport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: 12px;
+}
+
+.phone-slide {
+  margin: 0;
+}
+
+/* 啟用 JS 互動模式後：只顯示目前步驟的截圖並柔和切換 */
+.showcase-stage.is-interactive .phone-viewport {
+  display: block;
+}
+
+.showcase-stage.is-interactive .phone-slide {
+  display: none;
+}
+
+.showcase-stage.is-interactive .phone-slide.is-active {
+  display: block;
+  animation: slideFadeIn 260ms var(--ease-out);
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.phone-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-item);
+  background: var(--phone-screen);
+}
+
+.phone-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 尚未取得實機截圖時的待補佔位區 */
+.screenshot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  text-align: center;
+}
+
+.placeholder-icon {
+  color: var(--green);
+  font-size: 2.25rem;
+}
+
+.placeholder-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.placeholder-note {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.phone-caption {
+  margin-top: 12px;
+  padding: 10px var(--space-2);
+  border-radius: 14px;
+  background: var(--green);
+  color: var(--card);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ---------- 截圖左右箭頭與圓點導覽（只在有 JS 時顯示） ---------- */
+.slide-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.showcase-stage.is-interactive .slide-controls {
+  display: flex;
+}
+
+.slide-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--green-soft);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--green);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.slide-arrow:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--card);
+}
+
+.slide-arrow:active {
+  transform: scale(0.95);
+}
+
+.slide-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slide-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-soft);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease;
+}
+
+/* 放大隱形點擊範圍，讓手機手指更好點 */
+.slide-dot::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.slide-dot:hover {
+  background: var(--green);
+}
+
+.slide-dot.is-active {
+  background: var(--green);
+  transform: scale(1.25);
+}
+
+/* ---------- 右側：遊戲說明與互動式操作步驟 ---------- */
+.info-column {
+  min-width: 0;
+}
+
+.game-title {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.info-eyebrow {
+  margin: 0 0 4px;
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.game-desc {
+  margin: 0 0 var(--space-2);
+  max-width: var(--width-text);
+  color: var(--text);
+}
+
+.ability-desc {
+  margin: 0;
+  max-width: var(--width-text);
+  padding: 10px var(--space-2);
+  border-left: 3px solid var(--green-soft);
+  border-radius: 0 var(--space-1) var(--space-1) 0;
+  background: var(--step-hover);
+  color: var(--text-sub);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.info-divider {
+  height: 1px;
+  margin: var(--space-3) 0;
+  border: 0;
+  background: var(--route-band);
+}
+
+.steps-heading {
+  margin: 0 0 var(--space-2);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-item);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 180ms var(--ease-out);
+}
+
+.step-btn:hover {
+  background: var(--step-hover);
+}
+
+.step-item.is-active .step-btn {
+  border-color: var(--line);
+  background: var(--card);
+}
+
+.step-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--step-num-bg);
+  color: var(--green-dark);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.step-item.is-active .step-num {
+  background: var(--green);
+  color: var(--card);
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.step-title {
+  color: var(--green-dark);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.step-detail {
+  color: var(--text-sub);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* ---------- 展示區底部：上一款／下一款遊戲與往下箭頭 ---------- */
+.showcase-nav {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.showcase-nav.is-ready {
+  display: flex;
+}
+
+.game-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--green);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+
+.game-nav-btn:hover:not(:disabled) {
+  background: var(--green);
+  color: var(--card);
+}
+
+.game-nav-btn:disabled {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--text-sub);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dda-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--green);
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out), background-color 200ms ease, border-color 200ms ease;
+}
+
+.dda-jump:hover {
+  border-color: var(--green-soft);
+  background: var(--green-pale);
+  transform: translateY(2px);
+}
+
+/* =========================================
+   第三區：動態難度調整（DDA）機制介紹
+   ========================================= */
+.dda-section {
+  padding: var(--space-5) 0 var(--space-4);
+  scroll-margin-top: calc(var(--header-height) + var(--space-2));
+}
+
+.dda-header {
+  max-width: var(--width-text);
+  margin: 0 auto var(--space-4);
+  text-align: center;
+}
+
+.dda-eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.dda-header h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--green);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.dda-intro {
+  margin: 0;
+  color: var(--text-sub);
+  text-align: left;
+}
+
+/* ---------- DDA 響應式四步流程圖 ---------- */
+.dda-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.dda-step {
+  position: relative;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+/* 手機版：步驟之間顯示向下的小箭頭連接 */
+.dda-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--green-soft);
+  border-bottom: 2px solid var(--green-soft);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dda-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.dda-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.dda-step-icon {
+  color: var(--green);
+  font-size: 1.75rem;
+}
+
+.dda-step h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--green-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dda-step>p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* 第三步內的三種分流結果 */
+.dda-branches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dda-branch {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.dda-branch .material-symbols-outlined {
+  flex: none;
+  margin-top: 2px;
+  font-size: 1.125rem;
+}
+
+.dda-branch.is-up {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+
+.dda-branch.is-stay {
+  background: var(--branch-stay-bg);
+  color: var(--text);
+}
+
+.dda-branch.is-down {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+/* ---------- 各款遊戲實際調整規則對照 ---------- */
+.dda-rules {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--green-pale);
+}
+
+.dda-rules-title {
+  margin: 0 0 var(--space-2);
+  color: var(--green-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dda-rules-list {
+  margin: 0;
+}
+
+.dda-rule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--route-band);
+}
+
+.dda-rule-row:first-child {
+  padding-top: var(--space-1);
+  border-top: 0;
+}
+
+.dda-rule-row:last-child {
+  padding-bottom: 0;
+}
+
+.dda-rule-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.dda-rule-row dt .material-symbols-outlined {
+  color: var(--green);
+  font-size: 1.25rem;
+}
+
+.dda-rule-row dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   平板以上（768px）
+   ========================================= */
+@media (min-width: 768px) {
+  .games-container {
+    padding: 0 var(--space-3);
+  }
+
+  .games-header h1 {
+    font-size: 2.75rem;
+  }
+
+  .games-subtitle {
+    font-size: 1.25rem;
+  }
+
+  /* 情境路線展開成橫向五等分，並浮現柔和波浪曲線 */
+  .route-track {
+    margin-bottom: var(--space-4);
+  }
+
+  .route-curve {
+    display: block;
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 104px;
+    pointer-events: none;
+  }
+
+  .route-curve-band {
+    fill: none;
+    stroke: var(--route-band);
+    stroke-width: 26;
+    stroke-linecap: round;
+  }
+
+  .route-curve-dash {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 4;
+    stroke-dasharray: 12 12;
+    stroke-linecap: round;
+  }
+
+  .route-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .route-item {
+    flex: none;
+    min-width: 0;
+  }
+
+  .route-badge {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+    font-size: 1.625rem;
+  }
+
+  .route-name {
+    font-size: 1.125rem;
+  }
+
+  .route-ability {
+    font-size: 1rem;
+  }
+
+  /* 快速切換列變成五格單排 */
+  .game-tab-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .game-tab-list li:last-child {
+    grid-column: auto;
+  }
+
+  .game-tab {
+    min-height: 76px;
+    padding: 12px var(--space-1);
+    font-size: 1rem;
+  }
+
+  .game-panel {
+    padding: var(--space-4);
+  }
+
+  .game-nav-btn {
+    padding: 10px 22px;
+    font-size: 0.9375rem;
+  }
+
+  .dda-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  /* 平板雙欄時不顯示垂直向下箭頭，避免指向錯位 */
+  .dda-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .dda-rules {
+    padding: var(--space-4);
+  }
+
+  .dda-rule-row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+}
+
+/* =========================================
+   桌機以上（1024px）
+   ========================================= */
+@media (min-width: 1024px) {
+  .games-hero {
+    padding: var(--space-6) 0 var(--space-4);
+  }
+
+  .games-header h1 {
+    font-size: 3.25rem;
+  }
+
+  .route-curve {
+    top: -11px;
+    height: 118px;
+  }
+
+  .route-badge {
+    width: 84px;
+    height: 84px;
+    font-size: 1.875rem;
+  }
+
+  .route-name {
+    font-size: 1.25rem;
+  }
+
+  .game-showcase {
+    padding-bottom: var(--space-6);
+  }
+
+  .game-panel {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  /* 桌機左右分欄：依直／橫手機框調整左欄寬度，視覺比例更平衡 */
+  .panel-body {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .game-panel.is-portrait .panel-body {
+    grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
+  }
+
+  .game-panel.is-landscape .panel-body {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .phone-frame.is-landscape {
+    gap: 10px;
+    padding: 12px 14px 12px 10px;
+  }
+
+  .game-title {
+    font-size: 2.25rem;
+  }
+
+  .dda-section {
+    padding: var(--space-6) 0 var(--space-4);
+  }
+
+  .dda-header h2 {
+    font-size: 2.25rem;
+  }
+
+  .dda-intro {
+    text-align: center;
+  }
+
+  /* 桌機橫向四步流程圖，步驟間顯示向右箭頭 */
+  .dda-flow {
+    grid-template-columns: 1fr 1fr 1.35fr 1fr;
+    gap: var(--space-3);
+    align-items: stretch;
+  }
+
+  .dda-step:not(:last-child)::after {
+    display: block;
+    top: 50%;
+    right: -15px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}

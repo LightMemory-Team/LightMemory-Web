@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>系統展示二｜憶智防線 LightMemory</title>
+  <title>系統展示二：從市場到餐桌｜憶智防線 LightMemory</title>
   <link rel="icon" href="images/logo.png">
 
   <!-- 字型：Noto Serif TC（思源宋體）與 Material Symbols 圖示 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
 
   <!-- header／footer partial 要在 main.js 之前載入 -->
   <script src="js/partials/header.js" defer></script>
@@ -20,26 +23,789 @@
   <!-- 元件：在 partial 之後、main.js 之前載入 -->
   <script src="js/components/postmark.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/games.js" defer></script>
 </head>
-<body>
-  <!-- 全站 header：內容在 js/partials/header.js -->
-  <div data-partial="header">
-    <noscript>
-      <nav class="noscript-nav" aria-label="主要導覽">
-        <a href="index.html">專題簡介</a>
-        <a href="team.html">組員介紹</a>
-        <a href="system01.html">系統展示一</a>
-        <a href="system02.html">系統展示二</a>
-        <a href="system03.html">系統展示三</a>
-      </nav>
-    </noscript>
-  </div>
 
-  <main id="main">
-    <!-- 系統展示二內容 -->
-  </main>
 
-  <!-- 全站 footer：內容在 js/partials/footer.js -->
-  <div data-partial="footer"></div>
-</body>
+  <body class="page-games">
+    <!-- 全站 header：內容在 js/partials/header.js -->
+    <div data-partial="header">
+      <noscript>
+        <nav class="noscript-nav" aria-label="主要導覽">
+          <a href="index.html">專題簡介</a>
+          <a href="team.html">組員介紹</a>
+          <a href="system01.html">系統展示一</a>
+          <a href="system02.html">系統展示二</a>
+          <a href="system03.html">系統展示三</a>
+        </nav>
+      </noscript>
+    </div>
+
+    <main id="main">
+      <!-- 第一區：頁面標題與五款遊戲情境路線 -->
+      <section class="games-hero" aria-labelledby="page-title">
+        <div class="games-container">
+          <header class="games-header">
+            <h1 id="page-title">從市場到餐桌</h1>
+            <p class="games-subtitle">將認知訓練融入熟悉的日常生活。</p>
+          </header>
+
+          <!-- 五款遊戲情境路線：柔和波浪曲線串起市場採買到回家料理 -->
+          <nav class="route-section" aria-label="五款遊戲生活路線">
+            <div class="route-track">
+              <!-- 桌機與平板顯示的柔和曲線路徑（純裝飾） -->
+              <svg class="route-curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+                <path class="route-curve-band"
+                  d="M 100 62 C 175 18, 225 18, 300 62 S 425 106, 500 62 S 625 18, 700 62 S 825 106, 900 62" />
+                <path class="route-curve-dash"
+                  d="M 100 62 C 175 18, 225 18, 300 62 S 425 106, 500 62 S 625 18, 700 62 S 825 106, 900 62" />
+              </svg>
+
+              <ol class="route-list">
+                <li class="route-item">
+                  <a class="route-node is-active" href="#game-1" data-game-trigger="0" aria-current="step">
+                    <span class="route-badge">1</span>
+                    <span class="route-name">來去菜市場</span>
+                    <span class="route-ability">注意力</span>
+                  </a>
+                </li>
+                <li class="route-item">
+                  <a class="route-node" href="#game-2" data-game-trigger="1">
+                    <span class="route-badge">2</span>
+                    <span class="route-name">市場買菜</span>
+                    <span class="route-ability">數學</span>
+                  </a>
+                </li>
+                <li class="route-item">
+                  <a class="route-node" href="#game-3" data-game-trigger="2">
+                    <span class="route-badge">3</span>
+                    <span class="route-name">整理菜籃</span>
+                    <span class="route-ability">執行功能</span>
+                  </a>
+                </li>
+                <li class="route-item">
+                  <a class="route-node" href="#game-4" data-game-trigger="3">
+                    <span class="route-badge">4</span>
+                    <span class="route-name">冰箱清點</span>
+                    <span class="route-ability">視覺空間</span>
+                  </a>
+                </li>
+                <li class="route-item">
+                  <a class="route-node" href="#game-5" data-game-trigger="4">
+                    <span class="route-badge">5</span>
+                    <span class="route-name">料理準備</span>
+                    <span class="route-ability">工作記憶</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+
+            <!-- 遊戲快速切換列：使用 App 規範中的 Material Symbols 圖示 -->
+            <ul class="game-tab-list" role="list">
+              <li>
+                <a class="game-tab is-active" href="#game-1" data-game-trigger="0">
+                  <span class="material-symbols-outlined game-tab-icon" aria-hidden="true">location_on</span>
+                  <span class="game-tab-label">來去菜市場</span>
+                </a>
+              </li>
+              <li>
+                <a class="game-tab" href="#game-2" data-game-trigger="1">
+                  <span class="material-symbols-outlined game-tab-icon" aria-hidden="true">shopping_cart</span>
+                  <span class="game-tab-label">市場買菜</span>
+                </a>
+              </li>
+              <li>
+                <a class="game-tab" href="#game-3" data-game-trigger="2">
+                  <span class="material-symbols-outlined game-tab-icon" aria-hidden="true">shopping_basket</span>
+                  <span class="game-tab-label">整理菜籃</span>
+                </a>
+              </li>
+              <li>
+                <a class="game-tab" href="#game-4" data-game-trigger="3">
+                  <span class="material-symbols-outlined game-tab-icon" aria-hidden="true">kitchen</span>
+                  <span class="game-tab-label">冰箱清點</span>
+                </a>
+              </li>
+              <li>
+                <a class="game-tab" href="#game-5" data-game-trigger="4">
+                  <span class="material-symbols-outlined game-tab-icon" aria-hidden="true">soup_kitchen</span>
+                  <span class="game-tab-label">料理準備</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      <!-- 第二區：互動式遊戲展示區（無 JS 時五款遊戲依序展開，確保內容皆可閱讀） -->
+      <section class="game-showcase" aria-label="遊戲系統畫面與玩法介紹">
+        <div class="games-container">
+          <div class="showcase-stage" id="showcase-stage">
+
+            <!-- 遊戲 1：來去菜市場（橫向畫面） -->
+            <article class="game-panel is-active is-landscape" id="game-1" data-game-panel="0" aria-labelledby="game-title-1">
+              <div class="panel-top">
+                <span class="ability-tag">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  注意力練習
+                </span>
+                <span class="game-counter">遊戲 1 / 5</span>
+              </div>
+
+              <div class="panel-body">
+                <!-- 左側：橫向手機外框與操作步驟截圖 -->
+                <div class="phone-column">
+                  <div class="phone-frame is-landscape">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen-body">
+                      <div class="phone-header">來去菜市場</div>
+
+                      <div class="phone-viewport">
+                        <figure class="phone-slide is-active" data-step-slide="0">
+                          <div class="phone-media">
+                            <img src="images/games/go_to_market_step1.png" width="648" height="266"
+                              alt="來去菜市場實機畫面：上方顯示初階難度與進度條，中央十字棋盤閃現一條魚，下方提示注意看並記住魚出現的位置">
+                          </div>
+                          <figcaption class="phone-caption">步驟 1：觀察目標閃現位置</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="1">
+                          <div class="phone-media">
+                            <img src="images/games/go_to_market_step2.png" width="748" height="437"
+                              alt="來去菜市場作答教學畫面：十字棋盤中央標出虛線框與點擊手勢，示範點擊目標魚剛剛出現的位置" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 2：快速點擊正確位置</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="2">
+                          <div class="phone-media">
+                            <img src="images/games/go_to_market_step3.png" width="706" height="387"
+                              alt="來去菜市場高階規則畫面：左側標示目標物魚請記住它，右側標示干擾物魚骨頭請忽略它" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 3：動態升降階與 20 題挑戰</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 截圖左右箭頭與圓點導覽（由 js/games.js 啟用互動） -->
+                  <div class="slide-controls" aria-label="切換操作步驟畫面">
+                    <button class="slide-arrow" type="button" data-step-dir="-1" aria-label="上一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <div class="slide-dots" role="tablist" aria-label="選擇操作步驟畫面">
+                      <button class="slide-dot is-active" type="button" role="tab" data-step-trigger="0"
+                        aria-label="查看第 1 步畫面" aria-selected="true"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="1" aria-label="查看第 2 步畫面"
+                        aria-selected="false"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="2" aria-label="查看第 3 步畫面"
+                        aria-selected="false"></button>
+                    </div>
+                    <button class="slide-arrow" type="button" data-step-dir="1" aria-label="下一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 右側：遊戲說明與互動式操作流程 -->
+                <div class="info-column">
+                  <h2 class="game-title" id="game-title-1">來去菜市場</h2>
+                  <p class="info-eyebrow">遊戲玩法</p>
+                  <p class="game-desc">畫面中央的十字棋盤會短暫閃現一條魚，魚消失後點出它剛剛出現的位置。全場共 20
+                    題，分為初階、中階與高階；隨階級提升，閃現時間會縮短，高階更會加入「魚骨頭」干擾物，練習專心鎖定目標。</p>
+                  <p class="ability-desc">注意力能幫助我們專心做一件事，留意周圍的事物；無論找東西或傾聽他人說話都需要用到。</p>
+
+                  <hr class="info-divider">
+
+                  <h3 class="steps-heading">操作流程</h3>
+                  <ol class="step-list">
+                    <li class="step-item is-active">
+                      <button class="step-btn" type="button" data-step-trigger="0" aria-pressed="true">
+                        <span class="step-num">1</span>
+                        <span class="step-text">
+                          <strong class="step-title">觀察目標閃現位置</strong>
+                          <span class="step-detail">專注看十字棋盤上短暫出現的目標魚，高階時請忽略魚骨頭干擾物。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="1" aria-pressed="false">
+                        <span class="step-num">2</span>
+                        <span class="step-text">
+                          <strong class="step-title">快速點擊正確位置</strong>
+                          <span class="step-detail">目標消失後立即點出正確位置；答錯可重看提示，每題最多嘗試 3 次。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="2" aria-pressed="false">
+                        <span class="step-num">3</span>
+                        <span class="step-text">
+                          <strong class="step-title">動態升降階與 20 題挑戰</strong>
+                          <span class="step-detail">系統會依答對連勝與反應速度微調閃現時間（2.0 至 0.5 秒）並自動升降階。</span>
+                        </span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <!-- 遊戲 2：市場買菜（直向畫面） -->
+            <article class="game-panel is-portrait" id="game-2" data-game-panel="1" aria-labelledby="game-title-2">
+              <div class="panel-top">
+                <span class="ability-tag">
+                  <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                  數學練習
+                </span>
+                <span class="game-counter">遊戲 2 / 5</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="phone-column">
+                  <div class="phone-frame is-portrait">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen-body">
+                      <div class="phone-header">市場買菜</div>
+
+                      <div class="phone-viewport">
+                        <figure class="phone-slide is-active" data-step-slide="0">
+                          <div class="phone-media">
+                            <img src="images/games/market_shopping_memorize.png" width="910" height="650"
+                              alt="市場買菜實機畫面：上方顯示請記住購物清單與進度條，畫面呈現番茄與小黃瓜兩張卡片" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 1：記住今日購物清單</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="1">
+                          <div class="phone-media">
+                            <img src="images/games/market_shopping_select.png" width="623" height="625"
+                              alt="市場買菜實機畫面：上方顯示請選出購物清單上的品項，下方列出高麗菜、豬肉、雞蛋、菠菜供點選" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 2：挑選正確食材</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="2">
+                          <div class="phone-media">
+                            <img src="images/games/market_shopping_step3.png" width="269" height="555"
+                              alt="市場買菜實機畫面：顯示帶了 300 元、花了 90 元，下方提供 205 元、190 元、210 元三個找零選項" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 3：計算正確找零金額</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-controls" aria-label="切換操作步驟畫面">
+                    <button class="slide-arrow" type="button" data-step-dir="-1" aria-label="上一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <div class="slide-dots" role="tablist" aria-label="選擇操作步驟畫面">
+                      <button class="slide-dot is-active" type="button" role="tab" data-step-trigger="0"
+                        aria-label="查看第 1 步畫面" aria-selected="true"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="1" aria-label="查看第 2 步畫面"
+                        aria-selected="false"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="2" aria-label="查看第 3 步畫面"
+                        aria-selected="false"></button>
+                    </div>
+                    <button class="slide-arrow" type="button" data-step-dir="1" aria-label="下一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="info-column">
+                  <h2 class="game-title" id="game-title-2">市場買菜</h2>
+                  <p class="info-eyebrow">遊戲玩法</p>
+                  <p class="game-desc">模擬日常到菜市場採買的完整流程，全場共 10 題，分為簡單、中等與困難三個難度。每題需依序記住購物清單、從攤位挑出正確食材，最後依預算算出找零金額，連續答對 3
+                    題即自動進階。</p>
+                  <p class="ability-desc">數學能力能幫助我們處理生活中的數字，像是計算購物金額、確認找零，讓日常採買更從容。</p>
+
+                  <hr class="info-divider">
+
+                  <h3 class="steps-heading">操作流程</h3>
+                  <ol class="step-list">
+                    <li class="step-item is-active">
+                      <button class="step-btn" type="button" data-step-trigger="0" aria-pressed="true">
+                        <span class="step-num">1</span>
+                        <span class="step-text">
+                          <strong class="step-title">記住今日購物清單</strong>
+                          <span class="step-detail">系統會先出示本次要買的食材清單，趁倒數結束前把品項記下來。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="1" aria-pressed="false">
+                        <span class="step-num">2</span>
+                        <span class="step-text">
+                          <strong class="step-title">挑選正確食材</strong>
+                          <span class="step-detail">從多個攤位食材選項中，點選出剛剛清單上出現過的品項放進菜籃。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="2" aria-pressed="false">
+                        <span class="step-num">3</span>
+                        <span class="step-text">
+                          <strong class="step-title">計算正確找零金額</strong>
+                          <span class="step-detail">根據攜帶預算（100～300 元）與花費金額選出正確找零，完成結帳即過關。</span>
+                        </span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <!-- 遊戲 3：整理菜籃（直向畫面） -->
+            <article class="game-panel is-portrait" id="game-3" data-game-panel="2" aria-labelledby="game-title-3">
+              <div class="panel-top">
+                <span class="ability-tag">
+                  <span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span>
+                  執行功能練習
+                </span>
+                <span class="game-counter">遊戲 3 / 5</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="phone-column">
+                  <div class="phone-frame is-portrait">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen-body">
+                      <div class="phone-header">整理菜籃</div>
+
+                      <div class="phone-viewport">
+                        <figure class="phone-slide is-active" data-step-slide="0">
+                          <div class="phone-media">
+                            <img src="images/games/executive_function.jpg" width="520" height="390"
+                              alt="整理菜籃實機畫面：中央顯示一顆南瓜，下方箭頭提示請把商品拖到正確的籃子裡" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 1：看懂提示並拖曳分類</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="1">
+                          <div class="phone-media">
+                            <img src="images/games/market_sort_step2.png" width="270" height="558"
+                              alt="整理菜籃實機畫面：上方顯示目前分類為生熟，中央為奇異果，下方有生食與熟食兩個竹籃供拖曳分類" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 2：依序練習三種分類規則</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="2">
+                          <div class="phone-media">
+                            <img src="images/games/market_sort_step3.png" width="377" height="557"
+                              alt="整理菜籃四階段規則畫面：依序顯示生熟、種類、顏色與隨機四個分類階段，並提示每題都會先顯示規則、答錯也能安心換下一題" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 3：挑戰隨機規則切換</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-controls" aria-label="切換操作步驟畫面">
+                    <button class="slide-arrow" type="button" data-step-dir="-1" aria-label="上一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <div class="slide-dots" role="tablist" aria-label="選擇操作步驟畫面">
+                      <button class="slide-dot is-active" type="button" role="tab" data-step-trigger="0"
+                        aria-label="查看第 1 步畫面" aria-selected="true"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="1" aria-label="查看第 2 步畫面"
+                        aria-selected="false"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="2" aria-label="查看第 3 步畫面"
+                        aria-selected="false"></button>
+                    </div>
+                    <button class="slide-arrow" type="button" data-step-dir="1" aria-label="下一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="info-column">
+                  <h2 class="game-title" id="game-title-3">整理菜籃</h2>
+                  <p class="info-eyebrow">遊戲玩法</p>
+                  <p class="game-desc">買完菜回家整理食材！全場共 28
+                    題、分為四個階段：先依序練習「生熟」、「種類」、「顏色」三種單一分類，最後進入隨機切換規則的混合階段，長按食材拖進對應籃子，練習靈活切換思考。</p>
+                  <p class="ability-desc">執行功能能幫助我們安排事情、做決定與轉換規則，讓生活中的大小事都能有條理地完成。</p>
+
+                  <hr class="info-divider">
+
+                  <h3 class="steps-heading">操作流程</h3>
+                  <ol class="step-list">
+                    <li class="step-item is-active">
+                      <button class="step-btn" type="button" data-step-trigger="0" aria-pressed="true">
+                        <span class="step-num">1</span>
+                        <span class="step-text">
+                          <strong class="step-title">看懂提示並拖曳分類</strong>
+                          <span class="step-detail">先看畫面上方目前的規則標籤，長按中央食材拖曳至符合條件的籃子。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="1" aria-pressed="false">
+                        <span class="step-num">2</span>
+                        <span class="step-text">
+                          <strong class="step-title">依序練習三種分類規則</strong>
+                          <span class="step-detail">前三階段各 5 題，分別練習生食／熟食、蔬菜／水果／肉蛋與紅／綠／黃色分類。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="2" aria-pressed="false">
+                        <span class="step-num">3</span>
+                        <span class="step-text">
+                          <strong class="step-title">挑戰隨機規則切換</strong>
+                          <span class="step-detail">第四階段共 13 題，每 2 至 3 題隨機變換分類規則，答錯也會溫和引導換下一題。</span>
+                        </span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <!-- 遊戲 4：冰箱清點（直向畫面） -->
+            <article class="game-panel is-portrait" id="game-4" data-game-panel="3" aria-labelledby="game-title-4">
+              <div class="panel-top">
+                <span class="ability-tag">
+                  <span class="material-symbols-outlined" aria-hidden="true">kitchen</span>
+                  視覺空間練習
+                </span>
+                <span class="game-counter">遊戲 4 / 5</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="phone-column">
+                  <div class="phone-frame is-portrait">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen-body">
+                      <div class="phone-header">冰箱清點</div>
+
+                      <div class="phone-viewport">
+                        <figure class="phone-slide is-active" data-step-slide="0">
+                          <div class="phone-media">
+                            <img src="images/games/fridge_check_step1.png" width="258" height="529"
+                              alt="冰箱清點實機畫面：上方題目問豆腐的左邊是什麼，下方三排九宮格冷藏室依序擺放牛奶、雞蛋、香蕉、番茄、豆腐、蘋果、胡蘿蔔、甜椒與高麗菜" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 1：觀察冷藏室與相對位置</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="1">
+                          <div class="phone-media">
+                            <img src="images/games/fridge_check_step2.png" width="607" height="707"
+                              alt="冰箱清點擺放食材畫面：上方題目提示把胡蘿蔔移到第二排中間，冷藏室九宮格標出目標格位與待放入食材胡蘿蔔" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 2：尋找位置或放入食材</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="2">
+                          <div class="phone-media">
+                            <img src="images/games/fridge_check_step3.png" width="269" height="556"
+                              alt="冰箱清點成績結算實機畫面：顯示本次分數 80 分、最高分數 80 分、最近五次歷史成績折線圖與每日點數回饋" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 3：連續答對 3 題自動升級與結算</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-controls" aria-label="切換操作步驟畫面">
+                    <button class="slide-arrow" type="button" data-step-dir="-1" aria-label="上一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <div class="slide-dots" role="tablist" aria-label="選擇操作步驟畫面">
+                      <button class="slide-dot is-active" type="button" role="tab" data-step-trigger="0"
+                        aria-label="查看第 1 步畫面" aria-selected="true"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="1" aria-label="查看第 2 步畫面"
+                        aria-selected="false"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="2" aria-label="查看第 3 步畫面"
+                        aria-selected="false"></button>
+                    </div>
+                    <button class="slide-arrow" type="button" data-step-dir="1" aria-label="下一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="info-column">
+                  <h2 class="game-title" id="game-title-4">冰箱清點</h2>
+                  <p class="info-eyebrow">遊戲玩法</p>
+                  <p class="game-desc">打開 3×3 九宮格冷藏室清點食材！全場共 10 題、分為簡單、中等與困難三階，結合「相對位置判斷」、「依格位找食材」與「把食材放回指定位置」三種題型，連續答對
+                    3 題自動升級。</p>
+                  <p class="ability-desc">視覺空間能力能幫助我們辨認物品的位置、方向與距離，例如在家裡快速找到或收好需要的東西。</p>
+
+                  <hr class="info-divider">
+
+                  <h3 class="steps-heading">操作流程</h3>
+                  <ol class="step-list">
+                    <li class="step-item is-active">
+                      <button class="step-btn" type="button" data-step-trigger="0" aria-pressed="true">
+                        <span class="step-num">1</span>
+                        <span class="step-text">
+                          <strong class="step-title">觀察冷藏室與相對位置</strong>
+                          <span class="step-detail">檢視冰箱三排九格裡的食材排列，回答像「牛奶右邊是什麼」這類方向題。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="1" aria-pressed="false">
+                        <span class="step-num">2</span>
+                        <span class="step-text">
+                          <strong class="step-title">尋找位置或放入食材</strong>
+                          <span class="step-detail">依題目找出指定格位的食材（如第二排中間的雞蛋），或將待放食材移入正確位置。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="2" aria-pressed="false">
+                        <span class="step-num">3</span>
+                        <span class="step-text">
+                          <strong class="step-title">連續答對 3 題自動升級</strong>
+                          <span class="step-detail">每題最多可嘗試 3 次，連續答對 3 題即從簡單進階至中等、困難關卡。</span>
+                        </span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+            <!-- 遊戲 5：料理準備（橫向畫面） -->
+            <article class="game-panel is-landscape" id="game-5" data-game-panel="4" aria-labelledby="game-title-5">
+              <div class="panel-top">
+                <span class="ability-tag">
+                  <span class="material-symbols-outlined" aria-hidden="true">soup_kitchen</span>
+                  工作記憶練習
+                </span>
+                <span class="game-counter">遊戲 5 / 5</span>
+              </div>
+
+              <div class="panel-body">
+                <div class="phone-column">
+                  <div class="phone-frame is-landscape">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-screen-body">
+                      <div class="phone-header">料理準備</div>
+
+                      <div class="phone-viewport">
+                        <figure class="phone-slide is-active" data-step-slide="0">
+                          <div class="phone-media">
+                            <img src="images/games/working_memory.jpg" width="480" height="360"
+                              alt="料理準備實機畫面：左右兩側分別呈現紅蘿蔔與洋蔥兩個選項，讓玩家選出上一個看過的食材" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 1：記住食材並二選一作答</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="1">
+                          <div class="phone-media">
+                            <img src="images/games/cooking_prep_step2.png" width="777" height="320"
+                              alt="料理準備切菜階段實機畫面：上方顯示料理準備・切菜與時間進度條，中央砧板放著紅蘿蔔與菜刀，下方提示請記住這個" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 2：依序通過切菜、調味與烹飪</figcaption>
+                        </figure>
+
+                        <figure class="phone-slide" data-step-slide="2">
+                          <div class="phone-media">
+                            <img src="images/games/cooking_prep_step3.png" width="956" height="488"
+                              alt="料理準備結算獎勵畫面：顯示本場獲得 15 點，包含完成一場遊戲 10 點與完成今日任務料理準備 5 點，目前共有 65 點" loading="lazy">
+                          </div>
+                          <figcaption class="phone-caption">步驟 3：連續答對 6 題進階加時與結算</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="slide-controls" aria-label="切換操作步驟畫面">
+                    <button class="slide-arrow" type="button" data-step-dir="-1" aria-label="上一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+                    <div class="slide-dots" role="tablist" aria-label="選擇操作步驟畫面">
+                      <button class="slide-dot is-active" type="button" role="tab" data-step-trigger="0"
+                        aria-label="查看第 1 步畫面" aria-selected="true"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="1" aria-label="查看第 2 步畫面"
+                        aria-selected="false"></button>
+                      <button class="slide-dot" type="button" role="tab" data-step-trigger="2" aria-label="查看第 3 步畫面"
+                        aria-selected="false"></button>
+                    </div>
+                    <button class="slide-arrow" type="button" data-step-dir="1" aria-label="下一個操作步驟畫面">
+                      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="info-column">
+                  <h2 class="game-title" id="game-title-5">料理準備</h2>
+                  <p class="info-eyebrow">遊戲玩法</p>
+                  <p class="game-desc">最後一步進廚房備料！採用「1-back
+                    記憶鏈」玩法：畫面依序展示食材或器具，接著出現兩個選項，選出「上一個」剛看過的項目。隨著連續答對，依序解鎖切菜、調味與烹飪三道料理關卡。</p>
+                  <p class="ability-desc">工作記憶能幫助我們記住剛剛看到或聽到的事情，並在需要時想起來，例如備料與煮菜的順序。</p>
+
+                  <hr class="info-divider">
+
+                  <h3 class="steps-heading">操作流程</h3>
+                  <ol class="step-list">
+                    <li class="step-item is-active">
+                      <button class="step-btn" type="button" data-step-trigger="0" aria-pressed="true">
+                        <span class="step-num">1</span>
+                        <span class="step-text">
+                          <strong class="step-title">記住食材並二選一作答</strong>
+                          <span class="step-detail">記住眼前出現的物品，下一幕跳出兩個選項時，選出「上一個」看過的食材。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="1" aria-pressed="false">
+                        <span class="step-num">2</span>
+                        <span class="step-text">
+                          <strong class="step-title">依序通過切菜、調味與烹飪</strong>
+                          <span class="step-detail">答對會播放切菜、倒醬料與熬湯動畫，讓記憶過程像真的在完成一道料理。</span>
+                        </span>
+                      </button>
+                    </li>
+                    <li class="step-item">
+                      <button class="step-btn" type="button" data-step-trigger="2" aria-pressed="false">
+                        <span class="step-num">3</span>
+                        <span class="step-text">
+                          <strong class="step-title">連續答對 6 題進階加時</strong>
+                          <span class="step-detail">正式挑戰基本限時 60 秒；每連對 6 題就自動進入下一關並獲得 15 秒加時獎勵。</span>
+                        </span>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- 展示區底部：上一款／下一款遊戲切換按鈕 -->
+          <div class="showcase-nav" id="showcase-nav">
+            <button class="game-nav-btn" type="button" id="prev-game-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              上一款遊戲
+            </button>
+
+            <a class="dda-jump" href="#dda" aria-label="往下查看動態難度調整機制">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <button class="game-nav-btn" type="button" id="next-game-btn">
+              下一款遊戲
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第三區：動態難度調整（DDA）機制介紹 -->
+      <section class="dda-section" id="dda" aria-labelledby="dda-title">
+        <div class="games-container">
+          <header class="dda-header reveal">
+            <span class="dda-eyebrow">動態難度調整機制・<span lang="en">DDA</span></span>
+            <h2 id="dda-title">依照您的節奏，自動調整合適難度</h2>
+            <p class="dda-intro">為了讓長輩在練習過程中保持成就感、不因太簡單而無聊，也不因太困難而挫折，憶智防線在後端建立了共用的 <strong>DDA（<span lang="en">Dynamic
+                  Difficulty Adjustment</span>）</strong>引擎，會根據每一題的實際作答表現即時調整難度，輔助維持認知活躍度。</p>
+          </header>
+
+          <!-- DDA 四步驟流程圖（純 HTML／CSS，手機直向、桌機橫向） -->
+          <ol class="dda-flow reveal" aria-label="動態難度調整流程">
+            <li class="dda-step">
+              <div class="dda-step-head">
+                <span class="dda-step-num">01</span>
+                <span class="material-symbols-outlined dda-step-icon" aria-hidden="true">edit_note</span>
+              </div>
+              <h3>記錄作答表現</h3>
+              <p>玩家完成每一題後，系統即時記錄作答對錯、連續答對／答錯次數與反應時間。</p>
+            </li>
+
+            <li class="dda-step">
+              <div class="dda-step-head">
+                <span class="dda-step-num">02</span>
+                <span class="material-symbols-outlined dda-step-icon" aria-hidden="true">tune</span>
+              </div>
+              <h3>比對遊戲門檻</h3>
+              <p>後端共用 DDA 引擎對照目前難度階段與各款遊戲的設定門檻，判斷狀態變化。</p>
+            </li>
+
+            <li class="dda-step dda-step-branch">
+              <div class="dda-step-head">
+                <span class="dda-step-num">03</span>
+                <span class="material-symbols-outlined dda-step-icon" aria-hidden="true">alt_route</span>
+              </div>
+              <h3>即時調整策略</h3>
+              <ul class="dda-branches">
+                <li class="dda-branch is-up">
+                  <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+                  <span><strong>難度進階</strong>：連對達門檻即升至下一階段</span>
+                </li>
+                <li class="dda-branch is-stay">
+                  <span class="material-symbols-outlined" aria-hidden="true">drag_handle</span>
+                  <span><strong>維持微調</strong>：留在本階，依作答微調細節參數</span>
+                </li>
+                <li class="dda-branch is-down">
+                  <span class="material-symbols-outlined" aria-hidden="true">trending_down</span>
+                  <span><strong>溫和降階</strong>：支援降階之遊戲連錯時退回上一階</span>
+                </li>
+              </ul>
+            </li>
+
+            <li class="dda-step">
+              <div class="dda-step-head">
+                <span class="dda-step-num">04</span>
+                <span class="material-symbols-outlined dda-step-icon" aria-hidden="true">autorenew</span>
+              </div>
+              <h3>套用至下一回合</h3>
+              <p>立即以更新後的階段與時間條件出下一題，全程無須長輩手動調整難度。</p>
+            </li>
+          </ol>
+
+          <!-- 各款遊戲實際難度規則對照（依專案後端 games/dda.py 與各遊戲程式實作） -->
+          <div class="dda-rules reveal">
+            <h3 class="dda-rules-title">各款遊戲實際調整規則</h3>
+            <dl class="dda-rules-list">
+              <div class="dda-rule-row">
+                <dt>
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  來去菜市場
+                </dt>
+                <dd>分為初階、中階、高階。連續答對 5 題（或快速連對 3 題）自動進階；連續答錯 5 次則退回上一階。階段內每答對 1 題縮短閃現時間 100 毫秒、答錯則放寬 150 毫秒（範圍 2.0 至 0.5
+                  秒）。</dd>
+              </div>
+              <div class="dda-rule-row">
+                <dt>
+                  <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                  市場買菜
+                </dt>
+                <dd>分為簡單、中等、困難三階，每場 10 題。連續答對 3 題自動升級；答錯時重設連對次數並維持在目前階段，減少挫敗感。</dd>
+              </div>
+              <div class="dda-rule-row">
+                <dt>
+                  <span class="material-symbols-outlined" aria-hidden="true">kitchen</span>
+                  冰箱清點
+                </dt>
+                <dd>分為簡單、中等、困難三階，每場 10 題。連續答對 3 題自動進階挑戰更多樣的空間位置題型，每題最多提供 3 次作答機會。</dd>
+              </div>
+              <div class="dda-rule-row">
+                <dt>
+                  <span class="material-symbols-outlined" aria-hidden="true">soup_kitchen</span>
+                  料理準備
+                </dt>
+                <dd>分為切菜、調味、烹飪三階段。基本限時 60 秒，每連續答對 6 題即自動升階並加贈 15 秒時間獎勵，記憶鏈全程不中斷。</dd>
+              </div>
+              <div class="dda-rule-row">
+                <dt>
+                  <span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span>
+                  整理菜籃
+                </dt>
+                <dd>採結構化四階段循序推進（共 28 題）：先分別以生熟、種類、顏色各 5 題建立熟悉度，再進入 13 題隨機切換規則的混合挑戰。</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 全站 footer：內容在 js/partials/footer.js -->
+    <div data-partial="footer"></div>
+  </body>
+
 </html>
