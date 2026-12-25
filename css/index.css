@@ -1,0 +1,1157 @@
+/* =========================================
+   專題簡介頁（index.html）專用樣式
+   只有 index.html 載入，要放在 css/style.css 之後。
+   共用的顏色、間距、圓角等變數在 style.css 的 :root；
+   這裡的 :root 只放簡介頁才用到的變數。
+   「減少動態效果」的設定在 style.css 最後面，對這個檔案一樣有效。
+   ========================================= */
+
+:root {
+  /* 內容寬度：扣掉左右各 --space-3，左緣才會跟頁首的 logo 切齊 */
+  --width-content: calc(var(--width-page) - var(--space-3) * 2);
+  --awning-light: #fffdf6;    /* 攤位遮陽棚：淺色條紋 */
+  --counter: #c99a63;         /* 攤位木檯面：板面（跟組員頁的木板同色） */
+  --counter-grain: rgb(120 75 30 / 0.16); /* 木檯面：木紋線 */
+  --counter-edge: #94663a;    /* 木檯面：前面的厚度 */
+  --counter-shadow: rgb(70 40 10 / 0.3);  /* 蔬果落在檯面上的影子 */
+  --tape: rgb(240 195 130 / 0.75);        /* 貼紙條的紙膠帶 */
+  --band: #c5dccb;            /* 趨勢示意圖：基準範圍的綠色 */
+  --list-paper: #fbf0de;      /* 實務界購物清單：紙的顏色 */
+  --list-line: #e2c79f;       /* 實務界購物清單：虛線 */
+  --note-line-light: rgb(255 255 255 / 0.2); /* 綠色紙條上的橫線 */
+}
+
+/* ---------- 共用：區塊寬度與標題 ---------- */
+.section-inner {
+  max-width: var(--width-content);
+  margin: 0 auto;
+}
+
+.section-head {
+  max-width: var(--width-text);
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+
+.section-head h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--green);
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-sub);
+  text-wrap: balance; /* 每一行差不多長，最後一行不會只剩一兩個字 */
+}
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 28px;
+  border: 2px solid var(--green);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--card);
+}
+
+.btn-primary:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn-secondary:hover {
+  background: var(--green-pale);
+}
+
+/* ---------- 1. 主視覺 ---------- */
+.hero {
+  padding: var(--space-4) var(--space-3) var(--space-5);
+  overflow-x: clip;
+}
+
+.hero-inner {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--width-content);
+  margin: 0 auto;
+}
+
+.hero-text {
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 2.75rem;
+  line-height: 1.3;
+}
+
+.hero-slogan {
+  margin: 0 0 var(--space-2);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 這幾個字不要從中間斷行 */
+.keep {
+  display: inline-block;
+}
+
+.hero-lead {
+  max-width: 30em;
+  margin: 0 auto var(--space-3);
+  color: var(--text-sub);
+  text-wrap: balance; /* 每一行差不多長，最後一行不會只剩一兩個字 */
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* 攤位：設成容器後，裡面可以用 cqw（攤位寬度的 1%）當單位，
+   遮陽棚的條紋才會跟著攤位一起縮放 */
+.stall {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+/* 遮陽棚：綠白相間的條紋（預設 9 條，可用 --stripes 改），用遮罩把下緣剪成一排半圓 */
+.stall-awning {
+  --stripe: calc(100cqw / var(--stripes, 9));
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--stripe) * 1.3);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--green) 0 var(--stripe),
+    var(--awning-light) var(--stripe) calc(var(--stripe) * 2)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2 + 3px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 1px), transparent calc(var(--stripe) / 2)) bottom left / var(--stripe) calc(var(--stripe) / 2) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2 + 3px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--stripe) / 2 - 1px), transparent calc(var(--stripe) / 2)) bottom left / var(--stripe) calc(var(--stripe) / 2) repeat-x;
+}
+
+/* 插圖比遮陽棚和檯面窄一點，看起來像在攤位裡面 */
+.stall-picture {
+  display: block;
+  width: 92%;
+  margin: 0 auto;
+}
+
+/* 木檯面：蔬果擺在這裡 */
+.stall-counter {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  gap: 2cqw;
+  height: 11cqw;
+  padding: 0 7cqw;
+  box-shadow: 0 12px 24px var(--paper-shadow);
+}
+
+/* 木板的樣子：兩層角度略不同的細線疊成木紋，下緣加厚當作側面。
+   主視覺的攤位和特色區的攤位共用 */
+.stall-counter,
+.market-counter {
+  border-bottom: 10px solid var(--counter-edge);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(178deg, transparent 0 11px, var(--counter-grain) 11px 13px),
+    repeating-linear-gradient(181deg, transparent 0 23px, var(--counter-grain) 23px 24px),
+    var(--counter);
+}
+
+/* 蔬果站在檯面上，往上超出檯面一點；進頁面時一個接一個放上來 */
+.stall-counter img {
+  width: 15cqw;
+  height: 15cqw;
+  margin-top: -7cqw;
+  filter: drop-shadow(0 5px 4px var(--counter-shadow));
+  animation: produce-drop 700ms var(--ease-out) backwards;
+}
+
+.stall-counter img:first-child { margin-right: auto; }
+.stall-counter img:nth-child(1) { animation-delay: 300ms; }
+.stall-counter img:nth-child(2) { animation-delay: 450ms; }
+.stall-counter img:nth-child(3) { animation-delay: 600ms; }
+
+@keyframes produce-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px) rotate(-20deg);
+  }
+}
+
+/* ---------- 2. 專題緣起：三張紙條 ---------- */
+.origin {
+  padding: var(--space-5) var(--space-3);
+  background: var(--green-pale);
+  overflow-x: clip;
+}
+
+.note-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 紙條：上面貼一小段紙膠帶，歪歪的像隨手貼上去。
+   歪斜用 rotate 屬性，不用 transform，才不會跟捲動淡入互相蓋掉 */
+.note {
+  position: relative;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: 0 8px 28px var(--paper-shadow);
+  rotate: -0.8deg;
+}
+
+.note:nth-child(2) {
+  rotate: 0.8deg;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 104px;
+  height: 28px;
+  margin-left: -52px;
+  background: var(--tape);
+  rotate: -3deg;
+}
+
+.note:nth-child(2)::before {
+  rotate: 2deg;
+}
+
+.note h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+/* 文字寫在橫線上：每 2em 一條線，跟行高一樣 */
+.note p {
+  --note-line: var(--line);
+  margin: 0;
+  background: linear-gradient(transparent calc(100% - 3px), var(--note-line) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)) 0 0 / 100% 2em;
+  line-height: 2;
+}
+
+/* 第三張是重點：綠底白字、放大、不歪 */
+.note-answer {
+  background: var(--green);
+  color: var(--card);
+  rotate: none;
+}
+
+.note-answer h3 {
+  color: var(--card);
+  font-size: 1.625rem;
+}
+
+.note-answer p {
+  --note-line: var(--note-line-light);
+}
+
+.note-answer .note-remark {
+  margin-top: var(--space-2);
+  background: none;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* ---------- 3. 專題特色 ---------- */
+.features {
+  padding: var(--space-5) var(--space-3) 0;
+  overflow-x: clip;
+}
+
+.feature {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.feature:last-child {
+  margin-bottom: 0;
+}
+
+.feature-text h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.feature-text p {
+  margin: 0 0 var(--space-1);
+}
+
+/* 示意畫面：最寬 440px，跟手機畫面差不多 */
+.feature-demo {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.feature-demo figcaption {
+  margin-top: var(--space-1);
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* 特色一：市場攤位。--stripes 是遮陽棚的條紋數，用奇數左右才會對稱 */
+.market {
+  --stripes: 11;
+  container-type: inline-size;
+  position: relative;
+}
+
+/* 商品架：手機一排 2 個，最後 1 個置中 */
+.goods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-2);
+  margin: 0 var(--space-1);
+  /* 上面留出遮陽棚的高度 */
+  padding: calc(100cqw / var(--stripes) * 1.3 + var(--space-3)) var(--space-2) var(--space-3);
+  background: var(--green-pale);
+  list-style: none;
+}
+
+.goods li {
+  flex: 0 1 calc(50% - var(--space-2) / 2);
+  text-align: center;
+}
+
+.goods img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 4px solid var(--card);
+  border-radius: var(--radius-item);
+  object-fit: cover;
+}
+
+.goods h4 {
+  margin: var(--space-1) 0 4px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+/* 能力標籤：像市場裡的價格牌 */
+.ability {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--amber-bg);
+  color: var(--amber-text);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.market-counter {
+  display: block;
+  height: 28px;
+}
+
+/* 特色二：聲影日記的對話 */
+.diary {
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.diary-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-item);
+  background: var(--amber-bg);
+  object-fit: cover;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble {
+  align-self: flex-start;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-item);
+  background: var(--green-pale);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.bubble.is-user {
+  align-self: flex-end;
+  background: var(--green);
+  color: var(--card);
+}
+
+/* 特色三：趨勢示意圖 */
+.trend {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.trend-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.key {
+  flex: none;
+  width: 24px;
+}
+
+.key-line {
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+}
+
+.key-band {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--line), var(--band));
+}
+
+.trend-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 基準範圍：左邊灰（參考別人）漸漸變成右邊綠（自己的紀錄） */
+.band-start { stop-color: var(--line); }
+.band-end { stop-color: var(--band); }
+
+.trend-line {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trend-dot {
+  fill: var(--green);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+
+.trend-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line);
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.trend-axis p {
+  margin: 0;
+}
+
+.trend-axis p:last-child {
+  text-align: right;
+}
+
+.trend-axis strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* 特色四：親友分享頁，留言慢慢飄過照片 */
+.share {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.share-photo {
+  container-type: inline-size;
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: var(--amber-bg);
+}
+
+.share-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.danmaku {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 沒有動畫時（減少動態效果），留言停在 left 的位置，一樣看得到 */
+.danmaku li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--header-bg);
+  color: var(--green-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  animation: danmaku-drift 16s linear infinite;
+}
+
+.danmaku .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.danmaku li:nth-child(1) { top: 16px; left: 8%; animation-delay: -5s; }
+.danmaku li:nth-child(2) { top: 64px; left: 48%; animation-delay: -10s; }
+.danmaku li:nth-child(3) { bottom: 16px; left: 24%; animation-delay: -7.5s; }
+
+/* 從照片右邊外面飄到左邊外面 */
+@keyframes danmaku-drift {
+  from { left: 0; transform: translateX(100cqw); }
+  to { left: 0; transform: translateX(-100%); }
+}
+
+/* 滑鼠移到照片上就停下來，方便看清楚 */
+.share-photo:hover .danmaku li {
+  animation-play-state: paused;
+}
+
+.share-body {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.share-body p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.share-body .share-title {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* 留言框的樣子：只是示意，不能輸入 */
+.share-body .share-reply {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding: 8px var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text-sub);
+}
+
+/* 特色五：三個小原則與今日任務卡 */
+.rule-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rule-list .material-symbols-outlined {
+  flex: none;
+  color: var(--green);
+  line-height: 1.8rem; /* 跟內文一行一樣高，圖示才會對齊第一行 */
+}
+
+.task-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--green-pale);
+}
+
+.task-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.task-head h4 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.task-count {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.task-bar {
+  height: 10px;
+  margin: var(--space-2) 0;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* 完成 2 / 4，所以是一半 */
+.task-bar span {
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: var(--green);
+}
+
+.task-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--space-2);
+  border-radius: var(--radius-item);
+  background: var(--card);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.task-list .is-done {
+  color: var(--text-sub);
+}
+
+.task-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+}
+
+.is-done .task-check {
+  background: var(--green);
+}
+
+/* 打勾：長方形只留右邊和下面的框線，轉 45 度 */
+.is-done .task-check::after {
+  content: "";
+  width: 7px;
+  height: 13px;
+  border: solid var(--card);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* ---------- 4. 專題貢獻 ---------- */
+.contribution {
+  padding: var(--space-6) var(--space-3) 0;
+  overflow-x: clip;
+}
+
+.contribution-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* 兩張紙共用的樣子；--accent 是標題與圖示的顏色 */
+.paper {
+  --accent: var(--green);
+  padding: var(--space-4) var(--space-3);
+}
+
+.paper h3 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+.paper h4 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.paper p {
+  margin: 0;
+}
+
+.paper .paper-lead {
+  margin: 4px 0 var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--accent);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* 學術界：筆記本，左邊一排裝訂孔（圓點的顏色跟頁面底色一樣，看起來像挖洞） */
+.paper-academic {
+  padding-left: 52px;
+  border-radius: 8px;
+  /* no-repeat round：直的方向自動調整間距，頭尾的孔才不會被切一半 */
+  background:
+    radial-gradient(circle, var(--bg) 7px, transparent 8px) 8px 0 / 32px 40px no-repeat round,
+    var(--green-pale);
+}
+
+/* 測驗與遊戲的對照表 */
+.test-table {
+  width: 100%;
+  margin: var(--space-2) 0 var(--space-4);
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.test-table th,
+.test-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--green-soft);
+  text-align: left;
+}
+
+.test-table th {
+  color: var(--text-sub);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.test-table th:last-child,
+.test-table td:last-child {
+  padding-left: var(--space-2);
+  white-space: nowrap;
+}
+
+.test-table td:last-child {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* 專有名詞的白話說明 */
+.paper .plain-note {
+  margin-top: var(--space-2);
+  color: var(--text-sub);
+  font-size: 1rem;
+}
+
+.plain-note strong {
+  display: block;
+  color: var(--green);
+}
+
+/* 實務界：購物清單，下緣用遮罩剪成鋸齒，像撕下來的收據 */
+.paper-practical {
+  --accent: var(--amber-text);
+  padding-bottom: calc(var(--space-4) + 12px);
+  border-radius: 8px 8px 0 0;
+  background: var(--list-paper);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) bottom / 24px 12px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) bottom / 24px 12px repeat-x;
+}
+
+.benefit-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.benefit-list li + li {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--list-line);
+}
+
+.benefit-list .material-symbols-outlined {
+  flex: none;
+  color: var(--accent);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- 5. 頁尾引導 ---------- */
+.closing {
+  padding: var(--space-6) var(--space-3) var(--space-4);
+  text-align: center;
+}
+
+.closing-produce {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.closing-produce img {
+  width: 56px;
+  height: 56px;
+}
+
+.closing-produce img:nth-child(1) { rotate: -12deg; }
+.closing-produce img:nth-child(3) { rotate: 10deg; }
+
+.closing h2 {
+  margin: var(--space-2) 0 var(--space-3);
+  color: var(--green);
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* ---------- 回到頂端：右下角的圓形按鈕，樣子跟組員頁一樣 ---------- */
+.back-to-top {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 50; /* 在內容上面、header 下面 */
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--card);
+  box-shadow: 0 6px 16px var(--paper-shadow);
+  text-decoration: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    translate 250ms var(--ease-out),
+    visibility 250ms,
+    background-color 200ms ease;
+}
+
+.back-to-top .material-symbols-outlined {
+  font-size: 1.75rem;
+  transition: transform 200ms var(--ease-out);
+}
+
+.back-to-top:hover {
+  background: var(--green-dark);
+}
+
+.back-to-top:hover .material-symbols-outlined {
+  transform: translateY(-3px);
+}
+
+/* is-hidden 只有 JS 會加：還在第一個畫面時先藏起來 */
+.back-to-top.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 16px;
+}
+
+/* ---------- 捲動淡入（is-waiting 由 js/index.js 加上與移除） ---------- */
+.reveal {
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.reveal.is-waiting {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* ---------- 平板以上 ---------- */
+@media (min-width: 768px) {
+  /* 前兩張紙條左右並排、一高一低，第三張橫跨整排 */
+  .note-list {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .note:nth-child(2) {
+    margin-top: var(--space-4);
+  }
+
+  .note-answer {
+    grid-column: 1 / -1;
+    padding: var(--space-5) var(--space-5) var(--space-4);
+  }
+
+  /* 特色：圖文左右並排，雙數的把圖換到左邊 */
+  .feature {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  /* 示意畫面靠外側，跟上面的市場攤位切齊 */
+  .feature:nth-of-type(odd) .feature-demo {
+    margin-right: 0;
+  }
+
+  .feature:nth-of-type(even) .feature-demo {
+    order: -1;
+    margin-left: 0;
+  }
+
+  /* 特色一橫跨整排：文字置中在上，攤位在下 */
+  .feature-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-wide .feature-text {
+    max-width: var(--width-text);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* 攤位一排 3 個 */
+  .market {
+    --stripes: 15;
+  }
+
+  .goods li {
+    flex-basis: calc((100% - var(--space-2) * 2) / 3);
+  }
+}
+
+/* ---------- 桌機 ---------- */
+@media (min-width: 1024px) {
+  .back-to-top {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  .hero {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .hero h1 {
+    font-size: 4.5rem;
+    line-height: 1.2;
+  }
+
+  .hero-slogan {
+    margin-bottom: var(--space-3);
+    font-size: 1.75rem;
+  }
+
+  .hero-lead {
+    margin: 0 0 var(--space-4);
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .section-head h2 {
+    font-size: 2.25rem;
+  }
+
+  .origin {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .note {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+
+  .note h3 {
+    font-size: 1.5rem;
+  }
+
+  /* 標題在左、內文在右，一行才不會太長 */
+  .note-answer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .note-answer h3 {
+    grid-row: 1 / span 2;
+  }
+
+  .note-answer p {
+    grid-column: 2;
+  }
+
+  .note-answer h3 {
+    font-size: 2rem;
+  }
+
+  .features {
+    padding-top: var(--space-6);
+  }
+
+  .feature {
+    gap: var(--space-5);
+  }
+
+  .feature-wide {
+    gap: var(--space-4);
+  }
+
+  .feature-text h3 {
+    margin-bottom: var(--space-2);
+    font-size: 1.75rem;
+  }
+
+  .rule-list .material-symbols-outlined {
+    line-height: 2.025rem; /* 桌機內文 1.125rem × 1.8 */
+  }
+
+  /* 攤位一排放完 5 個 */
+  .market {
+    --stripes: 21;
+  }
+
+  .goods {
+    padding-right: var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  .goods li {
+    flex: 1 1 0;
+  }
+
+  /* 學術界與實務界左右並排 */
+  .contribution-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .paper {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .paper-academic {
+    padding-left: 72px;
+  }
+
+  .paper h3,
+  .closing h2 {
+    font-size: 2.25rem;
+  }
+
+  /* 兩張紙一樣高：購物清單的四項平均分配，下面才不會空一塊 */
+  .paper-practical {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(var(--space-5) + 12px);
+  }
+
+  .benefit-list {
+    flex: 1;
+    align-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .benefit-list li + li {
+    padding-top: var(--space-4);
+  }
+}

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
 
   <!-- header／footer partial 要在 main.js 之前載入 -->
   <script src="js/partials/header.js" defer></script>
@@ -20,8 +21,9 @@
   <!-- 元件：在 partial 之後、main.js 之前載入 -->
   <script src="js/components/postmark.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/index.js" defer></script>
 </head>
-<body>
+<body class="page-index">
   <!-- 全站 header：內容在 js/partials/header.js -->
   <div data-partial="header">
     <noscript>
@@ -36,7 +38,310 @@
   </div>
 
   <main id="main">
-    <!-- 專題簡介內容：專題緣起、專題特色、專題貢獻（學術界／實務界） -->
+    <!-- 1. 主視覺：左邊介紹，右邊是一個菜市場攤位 -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 id="page-title">憶智防線</h1>
+          <p class="hero-slogan">把動腦和記錄，<span class="keep">變成每天的小習慣</span></p>
+          <p class="hero-lead">LightMemory 是為 55 歲以上長者設計的 App。逛逛菜市場小遊戲，用照片和聲音寫日記，再分享給家人，輕鬆輔助維持認知活躍度。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features">看專題特色</a>
+            <a class="btn btn-secondary" href="system01.html">看系統畫面</a>
+          </div>
+        </div>
+
+        <!-- 攤位：上面遮陽棚、中間插圖、下面木檯面擺蔬果 -->
+        <div class="stall">
+          <span class="stall-awning" aria-hidden="true"></span>
+          <img class="stall-picture" src="images/hero-grandma.jpg" width="960" height="899" alt="插圖：一位戴眼鏡的奶奶坐在沙發上，開心地看著手上的平板">
+          <div class="stall-counter" aria-hidden="true">
+            <img src="images/cabbage.png" width="512" height="512" alt="">
+            <img src="images/tomato.png" width="512" height="512" alt="">
+            <img src="images/orange.png" width="512" height="512" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 專題緣起：三張紙條，從上往下讀 -->
+    <section class="origin" id="origin" aria-labelledby="origin-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="origin-title">專題緣起</h2>
+          <p>臺灣已經進入超高齡社會。長者認知上的變化，一開始往往不明顯，常被當成一般的老化。</p>
+        </div>
+
+        <ol class="note-list">
+          <li class="note reveal">
+            <h3>我們看到的</h3>
+            <p>組員們在長照機構擔任志工時，看到許多長者退休後和人說話的機會變少，每天能動腦的事情也不多。家裡的長輩開始忘東忘西時，我們也很難分辨，這是一般的老化，還是需要留意的變化。</p>
+          </li>
+          <li class="note reveal">
+            <h3>現有工具的不足</h3>
+            <p>現有的認知訓練工具多半是測驗形式，長者容易覺得自己在被檢查，很難天天使用。家人想知道長輩的近況，平常也缺少輕鬆的管道。</p>
+          </li>
+          <li class="note note-answer reveal">
+            <h3>所以，<span class="keep">我們做了</span><span class="keep">憶智防線</span></h3>
+            <p>我們用長者熟悉的菜市場情境設計認知小遊戲，搭配用照片與語音記錄生活的聲影日記，以及可以分享給親友的動態牆。希望長者把動腦和記錄當成每天的小習慣，同時留下長期而一致的紀錄。</p>
+            <p class="note-remark">憶智防線的定位是輔助長者維持認知活躍度，不作為醫療診斷的依據。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. 專題特色：第一個是整排的市場攤位，後面四個圖文左右交錯 -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="features-title">專題特色</h2>
+          <p>五個設計，讓動腦融入長者的日常。</p>
+        </div>
+
+        <!-- 特色一：以生活情境取代測驗 -->
+        <article class="feature feature-wide reveal">
+          <div class="feature-text">
+            <h3>以生活情境取代測驗</h3>
+            <p>逛市場、買菜、整理冰箱，五款遊戲都是長者熟悉的日常。介面不使用「失智」「退化」等字眼，答錯也不顯示「錯誤」，減少被檢查的感覺。</p>
+          </div>
+          <div class="market">
+            <span class="stall-awning" aria-hidden="true"></span>
+            <ul class="goods">
+              <li>
+                <img src="images/features/attention.jpg" width="650" height="488" alt="遊戲畫面：一塊魚出現在格線上，提示「注意看！記住魚出現的位置！」" loading="lazy">
+                <h4>來去菜市場</h4>
+                <span class="ability">注意力</span>
+              </li>
+              <li>
+                <img src="images/features/working-memory.jpg" width="480" height="360" alt="遊戲畫面：左右兩格分別放著紅蘿蔔和洋蔥" loading="lazy">
+                <h4>料理準備</h4>
+                <span class="ability">工作記憶</span>
+              </li>
+              <li>
+                <img src="images/features/executive-function.jpg" width="520" height="390" alt="遊戲畫面：一顆切開的南瓜，提示「請把商品拖到正確的籃子裡！」" loading="lazy">
+                <h4>整理菜籃</h4>
+                <span class="ability">執行功能</span>
+              </li>
+              <li>
+                <img src="images/features/visual-spatial.jpg" width="580" height="435" alt="遊戲畫面：冰箱裡有番茄、青椒和香蕉，題目是「蘋果的左邊是什麼？」" loading="lazy">
+                <h4>冰箱清點</h4>
+                <span class="ability">視覺空間</span>
+              </li>
+              <li>
+                <img src="images/features/math.jpg" width="628" height="471" alt="遊戲畫面：帶了 100 元、花了 65 元，題目是「應該要找多少錢？」" loading="lazy">
+                <h4>市場買菜</h4>
+                <span class="ability">數學</span>
+              </li>
+            </ul>
+            <span class="market-counter" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        <!-- 特色二：從日記中觀察語言表現 -->
+        <article class="feature reveal">
+          <div class="feature-text">
+            <h3>從日記中觀察語言表現</h3>
+            <p>長者看著照片說說當時的故事，AI 會接著問下去，最後整理成一篇日記。</p>
+            <p>系統從描述中分析流暢度、資訊量與命名等表現，作為語言面向的分數，不需要另外安排語言測驗。</p>
+          </div>
+          <figure class="feature-demo">
+            <div class="diary">
+              <img class="diary-photo" src="images/features/curry.png" width="500" height="500" alt="日記照片：一盤熱騰騰的咖哩飯" loading="lazy">
+              <div class="chat">
+                <p class="bubble"><span class="sr-only">AI：</span>這張照片裡發生了什麼特別的事情呢？</p>
+                <p class="bubble is-user"><span class="sr-only">長者：</span>那天孫子回來，我煮了咖哩飯。</p>
+                <p class="bubble"><span class="sr-only">AI：</span>聽起來好香！他最喜歡吃什麼料呢？</p>
+                <p class="bubble is-user"><span class="sr-only">長者：</span>馬鈴薯！他吃了兩碗呢。</p>
+              </div>
+            </div>
+            <figcaption>聲影日記的示範對話</figcaption>
+          </figure>
+        </article>
+
+        <!-- 特色三：和自己的過去比較 -->
+        <article class="feature reveal">
+          <div class="feature-text">
+            <h3>和自己的過去比較</h3>
+            <p>分數以長者自己過去的表現為基準。剛開始使用時，先參考其他使用者的資料；使用越久，就越偏向自己的紀錄。</p>
+            <p>看的是個人的變化，不是和別人的排名。</p>
+          </div>
+          <figure class="feature-demo">
+            <div class="trend">
+              <ul class="trend-legend">
+                <li><span class="key key-line" aria-hidden="true"></span>長者自己的表現</li>
+                <li><span class="key key-band" aria-hidden="true"></span>用來比較的基準</li>
+              </ul>
+              <svg class="trend-chart" viewBox="0 0 480 240" role="img" aria-label="示意圖：剛開始使用時，比較的基準範圍比較寬，參考其他使用者的資料；使用越久，範圍越窄，也越貼近長者自己的表現。">
+                <defs>
+                  <linearGradient id="trend-band">
+                    <stop class="band-start" offset="0"></stop>
+                    <stop class="band-end" offset="0.7"></stop>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#trend-band)" d="M12 40C120 44 190 104 300 106L468 108V158L300 162C190 164 120 218 12 222Z"></path>
+                <path class="trend-line" d="M30 152 77 108 124 172 171 124 218 148 265 120 312 144 359 124 406 140 450 128"></path>
+                <circle class="trend-dot" cx="450" cy="128" r="7"></circle>
+              </svg>
+              <div class="trend-axis">
+                <p><strong>剛開始</strong>參考其他使用者</p>
+                <p><strong>使用越久</strong>越貼近自己的紀錄</p>
+              </div>
+            </div>
+            <figcaption>計分方式的示意圖，不是真實數據</figcaption>
+          </figure>
+        </article>
+
+        <!-- 特色四：親友免註冊就能參與 -->
+        <article class="feature reveal">
+          <div class="feature-text">
+            <h3>親友免註冊就能參與</h3>
+            <p>親友打開分享連結就能看日記，用文字或語音留言，不需要安裝 App，也不用註冊帳號。之前的留言會像彈幕一樣飄過照片。</p>
+            <p>連結使用隨機產生的代碼，不會因為改網址而看到其他人的日記。</p>
+          </div>
+          <figure class="feature-demo">
+            <div class="share">
+              <div class="share-photo">
+                <img src="images/features/curry.png" width="500" height="500" alt="分享的日記照片：一盤熱騰騰的咖哩飯" loading="lazy">
+                <ul class="danmaku" aria-label="親友的留言">
+                  <li>看起來好好吃！</li>
+                  <li><span class="material-symbols-outlined" aria-hidden="true">mic</span>語音加油 8 秒</li>
+                  <li>下次我也要回去吃</li>
+                </ul>
+              </div>
+              <div class="share-body">
+                <p class="share-title">孫子回來吃咖哩飯</p>
+                <p>今天孫子回來，我煮了他最愛的咖哩飯，他吃了兩碗。</p>
+                <p class="share-reply" aria-hidden="true"><span>留言…</span><span class="material-symbols-outlined">mic</span></p>
+              </div>
+            </div>
+            <figcaption>親友分享頁的示範畫面</figcaption>
+          </figure>
+        </article>
+
+        <!-- 特色五：用每天的小目標建立習慣 -->
+        <article class="feature reveal">
+          <div class="feature-text">
+            <h3>用每天的小目標建立習慣</h3>
+            <p>今日任務、每日提醒和累積制的成就，讓長者每天都有一件想完成的小事。</p>
+            <ul class="rule-list">
+              <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>點數只看有沒有完成，不看分數高低</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">military_tech</span>成就看累積天數，中斷一天也不會歸零</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">bedtime</span>每日點數有上限，避免過度使用</li>
+            </ul>
+          </div>
+          <figure class="feature-demo">
+            <div class="task-card">
+              <div class="task-head">
+                <h4>今日任務</h4>
+                <span class="task-count">完成 2 / 4</span>
+              </div>
+              <div class="task-bar" aria-hidden="true"><span></span></div>
+              <ul class="task-list">
+                <li class="is-done"><span class="task-check" aria-hidden="true"></span>玩「整理菜籃」<span class="sr-only">（已完成）</span></li>
+                <li class="is-done"><span class="task-check" aria-hidden="true"></span>寫一篇聲影日記<span class="sr-only">（已完成）</span></li>
+                <li><span class="task-check" aria-hidden="true"></span>玩「冰箱清點」</li>
+                <li><span class="task-check" aria-hidden="true"></span>玩「市場買菜」</li>
+              </ul>
+            </div>
+            <figcaption>今日任務的示範畫面</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 專題貢獻：學術界像筆記本、實務界像購物清單，桌機左右並排 -->
+    <section class="contribution" id="contribution" aria-labelledby="contribution-title">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <h2 id="contribution-title">專題貢獻</h2>
+          <p><span class="keep">一邊累積設計與計分的方法，</span><span class="keep">一邊走進長者的日常。</span></p>
+        </div>
+
+        <div class="contribution-grid">
+          <!-- 學術界 -->
+          <article class="paper paper-academic reveal">
+            <h3>學術界</h3>
+            <p class="paper-lead">把認知測驗的概念，轉換成貼近生活的遊戲與日記。</p>
+
+            <h4>降低抗拒感的遊戲設計</h4>
+            <p>我們參考認知測驗的概念，自行設計五款菜市場情境遊戲，分別對應五個認知面向，提供一種降低長者抗拒感的設計方式。</p>
+            <table class="test-table">
+              <caption class="sr-only">五款遊戲參考的認知測驗</caption>
+              <thead>
+                <tr><th scope="col">參考的測驗概念</th><th scope="col">轉換成的遊戲</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>有效視野測驗</td><td>來去菜市場</td></tr>
+                <tr><td>延遲配對記憶、<span class="keep">N-back</span></td><td>料理準備</td></tr>
+                <tr><td>威斯康辛卡片分類測驗</td><td>整理菜籃</td></tr>
+                <tr><td>視覺物體與空間知覺測驗</td><td>冰箱清點</td></tr>
+                <tr><td>生活化數學與金錢計算</td><td>市場買菜</td></tr>
+              </tbody>
+            </table>
+
+            <h4>資料還少時也能計分的方法</h4>
+            <p>結合收縮估計與個人歷史基準計算分數，處理使用初期資料不足的問題，並以日常語音日記蒐集語言表現資料。</p>
+            <p class="plain-note"><strong>什麼是收縮估計？</strong>資料還少時，先參考大家的平均；資料變多後，再慢慢以自己的紀錄為主。</p>
+          </article>
+
+          <!-- 實務界 -->
+          <article class="paper paper-practical reveal">
+            <h3>實務界</h3>
+            <p class="paper-lead">讓長者的日常多一點動腦，也多一點陪伴。</p>
+
+            <ul class="benefit-list">
+              <li>
+                <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+                <div>
+                  <h4>讓動腦成為每天的習慣</h4>
+                  <p>長者每天打開 App 就有固定的小任務可以完成，動腦不需要另外安排時間。</p>
+                </div>
+              </li>
+              <li>
+                <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+                <div>
+                  <h4>增加長者與親友的互動</h4>
+                  <p>親友透過分享連結就能留言或錄語音加油，日記成為長者和家人聊天的話題。</p>
+                </div>
+              </li>
+              <li>
+                <span class="material-symbols-outlined" aria-hidden="true">insert_chart</span>
+                <div>
+                  <h4>留下長期而一致的紀錄</h4>
+                  <p>遊戲與日記的表現持續累積在儀表板與週報表中，長者可以看到自己長期的變化。</p>
+                </div>
+              </li>
+              <li>
+                <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+                <div>
+                  <h4>減輕家人的照顧壓力</h4>
+                  <p>家人從分享的日記就能知道長輩最近的生活，不必每天打電話詢問，也能隨時留言鼓勵。</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 頁尾引導：接到系統展示與組員介紹 -->
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <div class="closing-produce" aria-hidden="true">
+        <img src="images/carrot.png" width="512" height="512" alt="" loading="lazy">
+        <img src="images/fish.png" width="512" height="512" alt="" loading="lazy">
+        <img src="images/apple.png" width="512" height="512" alt="" loading="lazy">
+      </div>
+      <h2 id="closing-title">接下來，<span class="keep">想看哪裡？</span></h2>
+      <div class="closing-actions">
+        <a class="btn btn-primary" href="system01.html">看系統畫面</a>
+        <a class="btn btn-secondary" href="team.html">認識我們</a>
+      </div>
+    </section>
+
+    <!-- 回到頂端：固定在右下角，跟組員頁一樣；名稱給螢幕閱讀器念 -->
+    <a class="back-to-top" href="#main" aria-label="回到頂端">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+    </a>
   </main>
 
   <!-- 全站 footer：內容在 js/partials/footer.js -->
