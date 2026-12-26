@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/system03.css">
 
   <!-- header／footer partial 要在 main.js 之前載入 -->
   <script src="js/partials/header.js" defer></script>
@@ -36,7 +37,103 @@
   </div>
 
   <main id="main">
-    <!-- 系統展示三內容 -->
+    <!-- 系統展示三：健康儀表板與週報表 -->
+
+    <!-- 頁首簡介 -->
+    <section class="dash-intro">
+      <p class="dash-eyebrow">系統展示三</p>
+      <h1>健康儀表板與週報表</h1>
+      <p class="dash-lead">把每天的遊戲與日記整理成一張圖，讓您看見自己一段時間以來的練習與變化。</p>
+    </section>
+
+    <!-- 一、健康儀表板 -->
+    <section class="dash-feature" aria-labelledby="dashboard-title">
+      <figure class="dash-phone">
+        <img src="images/system03/dashboard.png" width="382" height="802" loading="lazy"
+             alt="健康儀表板畫面：上方有機器人的鼓勵話語，中間是六個面向的雷達圖，下方有「查看週報表」按鈕">
+        <figcaption>健康儀表板</figcaption>
+      </figure>
+
+      <div class="dash-text">
+        <h2 id="dashboard-title">健康儀表板</h2>
+        <p>以雷達圖呈現注意力、工作記憶、執行功能、視覺空間、數學與語言六個面向，每個面向旁邊直接標示 1 到 100 的分數。</p>
+
+        <ul class="dash-points">
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">insert_chart</span>
+            <div>
+              <h3>六個面向，一張圖看完</h3>
+              <p>五款遊戲各對應一個面向，語言面向則來自聲影日記，不需要另外做測驗。</p>
+            </div>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
+            <div>
+              <h3>累積三次才顯示分數</h3>
+              <p>每個面向要玩滿 3 場（語言則是寫滿 3 篇日記）才會出現分數，還不夠時，畫面會提示還要再玩幾次或再寫幾篇。</p>
+            </div>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <div>
+              <h3>跟自己過去的表現比</h3>
+              <p>分數是和長者自己平常的表現相比，不是和別人比較。剛開始使用、個人資料還少時，會先參考其他使用者，畫面下方也會標註說明。</p>
+            </div>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+            <div>
+              <h3>週與月，時間範圍看得清楚</h3>
+              <p>上方的鼓勵依最近一週的表現給予，雷達圖則呈現較長一段時間的狀況，畫面上分別以（週）和（月）標示。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 二、週報表 -->
+    <section class="dash-feature dash-feature-reverse" aria-labelledby="weekly-title">
+      <figure class="dash-phone">
+        <img src="images/system03/weekly-report.png" width="384" height="811" loading="lazy"
+             alt="週報表畫面：顯示上週回顧、機器人的問候，以及玩了幾天、玩了幾場、連續天數三個數字">
+        <figcaption>週報表</figcaption>
+      </figure>
+
+      <div class="dash-text">
+        <h2 id="weekly-title">週報表</h2>
+        <p>每週一起，可以查看上一週的回顧。週報只跟長者自己比較，也不出現專有名詞，讓每個人都看得懂。</p>
+
+        <ol class="dash-steps">
+          <li><strong>這週來了幾天</strong>一天一格，有使用的那天會亮起來。</li>
+          <li><strong>遊戲與日記時間</strong>這週的遊戲時間與日記對話時間。</li>
+          <li><strong>各面向的分數比較</strong>這週與上週相比，還沒解鎖的面向以鎖頭表示。</li>
+          <li><strong>這週寫的聲影日記</strong>回頭看看自己的生活紀錄。</li>
+          <li><strong>下週的小目標</strong>附上一段 AI 寫的總結與鼓勵。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 三、設計重點 -->
+    <section class="dash-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">設計時特別留意的事</h2>
+      <div class="dash-cards">
+        <article class="dash-card">
+          <span class="material-symbols-outlined" aria-hidden="true">sentiment_satisfied</span>
+          <h3>柔和的小提醒</h3>
+          <p>如果某款遊戲最近有一場表現明顯低於平常，會出現暖黃色的小提醒，告訴長者那天可能比較累，休息後再玩一次看看，並附上直接開始遊戲的按鈕。</p>
+        </article>
+        <article class="dash-card">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          <h3>點能力名稱看說明</h3>
+          <p>點選能力名稱可以進入說明頁，用簡單的文字說明這項能力和日常生活的關係，並附上對應遊戲的畫面，讓長者知道玩哪一款遊戲可以練習。</p>
+        </article>
+        <article class="dash-card">
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          <h3>只是看見自己的練習</h3>
+          <p>頁面上註明：分數不是醫療診斷，只是讓長者了解自己的狀況。目的是看見自己的練習，而不是排名。</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- 全站 footer：內容在 js/partials/footer.js -->
