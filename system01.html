@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>系統展示一｜憶智防線 LightMemory</title>
+  <title>聲影日記｜憶智防線 LightMemory</title>
   <link rel="icon" href="images/logo.png">
 
   <!-- 字型：Noto Serif TC（思源宋體）與 Material Symbols 圖示 -->
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/system01.css">
 
   <!-- header／footer partial 要在 main.js 之前載入 -->
   <script src="js/partials/header.js" defer></script>
@@ -20,6 +21,7 @@
   <!-- 元件：在 partial 之後、main.js 之前載入 -->
   <script src="js/components/postmark.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/system01.js" defer></script>
 </head>
 <body>
   <!-- 全站 header：內容在 js/partials/header.js -->
@@ -28,7 +30,7 @@
       <nav class="noscript-nav" aria-label="主要導覽">
         <a href="index.html">專題簡介</a>
         <a href="team.html">組員介紹</a>
-        <a href="system01.html">系統展示一</a>
+        <a href="system01.html">聲影日記</a>
         <a href="system02.html">系統展示二</a>
         <a href="system03.html">系統展示三</a>
       </nav>
@@ -36,7 +38,281 @@
   </div>
 
   <main id="main">
-    <!-- 系統展示一內容 -->
+    <!-- ① 開頭：功能名稱、一句話介紹、首頁截圖 -->
+    <section class="diary-hero" aria-labelledby="page-title">
+      <div class="diary-hero-text">
+        <p class="diary-eyebrow">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          系統展示一
+        </p>
+        <h1 id="page-title">聲影日記</h1>
+        <p class="diary-lead">對著一張生活照片說說話，AI 小助手陪您聊幾句，就整理成一篇日記。</p>
+        <p class="diary-intro">不用打字，也不像測驗。用聊天的方式，把每天的生活留下來，想不想分享給親友，由長輩自己決定。</p>
+
+        <ul class="diary-highlights">
+          <li><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>選一張照片</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">mic</span>用說的就好</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">forum</span>最多聊 4 段</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">share</span>分享自己決定</li>
+        </ul>
+      </div>
+
+      <figure class="diary-hero-visual">
+        <div class="phone-stage">
+          <img class="phone-shot phone-shot-calendar" src="images/system01/diary-calendar.jpg" width="722" height="1482" alt="聲影日記首頁：上方是問候語與小助手的提問「今天想記錄下什麼美好的回憶嗎？」，下方月曆在寫過日記的日子顯示當天的照片">
+
+          <!-- 飄在手機旁邊的小標籤：純裝飾，內容在截圖與說明文字裡都有 -->
+          <span class="hero-chip hero-chip-mic" aria-hidden="true">
+            <span class="material-symbols-outlined">mic</span>說說這張照片
+          </span>
+          <span class="hero-chip hero-chip-done" aria-hidden="true">
+            <span class="material-symbols-outlined">check_circle</span>日記完成
+          </span>
+        </div>
+        <figcaption>聲影日記首頁：寫過日記的日子，月曆上會出現當天的照片。</figcaption>
+      </figure>
+    </section>
+
+    <!-- ② 記錄一篇日記：長輩這端的五個步驟，桌機版圖文左右交錯 -->
+    <section class="diary-section" id="steps" aria-labelledby="steps-title">
+      <div class="section-head reveal">
+        <p class="section-kicker">長輩這一端</p>
+        <h2 id="steps-title">記錄一篇日記</h2>
+        <p>從選照片到完成日記，只要五個步驟。全程用說的，不用打字。</p>
+      </div>
+
+      <ol class="step-list">
+        <!-- 步驟 1：選照片 -->
+        <li class="step reveal">
+          <div class="step-text">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>選一張生活照片</h3>
+            <p>從手機相簿選一張今天或過去的生活照片，可以是一頓午餐、一次散步，或是家人來訪的時刻。選好後會先預覽，不滿意可以按右上角的叉叉重選，確定了再按「保存照片」。故事就從這張照片開始。</p>
+          </div>
+          <figure class="step-visual">
+            <img class="phone-shot phone-shot-upload" src="images/system01/diary-upload.jpg" width="938" height="1926" loading="lazy" alt="上傳今日照片畫面：標題「上傳今日照片」，副標「為您的日記添加一張精彩的回憶」，中間是選好的午餐照片預覽，右上角有移除的叉叉，下方是「保存照片」與「返回」按鈕">
+          </figure>
+        </li>
+
+        <!-- 步驟 2：錄音對話 -->
+        <li class="step reveal">
+          <div class="step-text">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>看著照片，用說的</h3>
+            <p>按下錄音鍵，說說照片裡的人、地點和當時發生的事。錄音時畫面會暗下來，只留下照片、問題和錄音鍵，讓長輩專心說話。</p>
+            <ul class="step-tags">
+              <li><span class="material-symbols-outlined" aria-hidden="true">timer</span>每段最長 3 分鐘</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">pause_circle</span>可以暫停</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>說得太短，會請您再多說一點</li>
+            </ul>
+          </div>
+          <figure class="step-visual">
+            <img class="phone-shot phone-shot-recording" src="images/system01/diary-recording.jpg" width="894" height="1834" loading="lazy" alt="錄音畫面：背景變暗，中間是一張午餐照片，下方是小助手的問題「這張照片讓您想起了哪些特別的時刻呢？」，計時器顯示 00:06 / 03:00，以及暫停與完成按鈕">
+          </figure>
+        </li>
+
+        <!-- 步驟 3：AI 追問，用聊天泡泡示範 -->
+        <li class="step reveal">
+          <div class="step-text">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>小助手輕輕追問</h3>
+            <p>語音轉成文字後，小助手會依照長輩說的內容，再問一個延伸問題，就像朋友聊天，沒有對錯。</p>
+            <ul class="step-tags">
+              <li><span class="material-symbols-outlined" aria-hidden="true">forum</span>最多聊 4 段</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">skip_next</span>不想回答可以跳過</li>
+              <li><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>回答 2 段以上就能生成日記</li>
+            </ul>
+          </div>
+          <div class="step-visual">
+            <div class="chat-card">
+              <p class="chat-label">示範對話</p>
+              <div class="chat">
+                <div class="chat-row">
+                  <svg class="robot" viewBox="0 0 100 100" aria-hidden="true">
+                    <use href="#robot-face"></use>
+                  </svg>
+                  <p class="bubble"><span class="sr-only">小助手：</span>這張照片讓您想起了哪些特別的時刻呢？</p>
+                </div>
+                <p class="bubble is-user"><span class="sr-only">長輩：</span>上禮拜帶孫子去巷口吃牛肉麵，他一下子就吃光了。</p>
+                <div class="chat-row">
+                  <svg class="robot" viewBox="0 0 100 100" aria-hidden="true">
+                    <use href="#robot-face"></use>
+                  </svg>
+                  <p class="bubble"><span class="sr-only">小助手：</span>聽起來好溫馨！那天孫子有跟您說什麼嗎？</p>
+                </div>
+                <p class="bubble is-user"><span class="sr-only">長輩：</span>他說：「阿嬤，下次還要再來！」</p>
+              </div>
+              <!-- App 裡的兩個選項，這裡只是示意，不能點 -->
+              <div class="chat-actions" aria-hidden="true">
+                <span>跳過這題</span>
+                <span class="is-main">生成日記</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- 步驟 4：日記完成 -->
+        <li class="step reveal">
+          <div class="step-text">
+            <span class="step-number" aria-hidden="true">4</span>
+            <h3>自動整理成一篇日記</h3>
+            <p>系統把剛剛的對話整理成標題、內文和 hashtag，和照片放在一起。可以按「朗讀」聽一遍，也能存成圖片留念。</p>
+            <p class="points"><span class="material-symbols-outlined" aria-hidden="true">monetization_on</span>完成日記還能獲得點數</p>
+          </div>
+          <figure class="step-visual">
+            <img class="phone-shot phone-shot-complete" src="images/system01/diary-complete.jpg" width="710" height="1450" loading="lazy" alt="日記完成頁：上方是照片，下方是自動整理的標題、內文、日期與三個 hashtag，旁邊有朗讀按鈕；再往下是「本場獲得 +20 點」的點數明細，以及分享到動態牆、LINE 分享、Facebook 分享按鈕">
+          </figure>
+        </li>
+
+        <!-- 步驟 5：月曆回顧（把首頁截圖放大到月曆的部分） -->
+        <li class="step reveal">
+          <div class="step-text">
+            <span class="step-number" aria-hidden="true">5</span>
+            <h3>月曆上，翻翻過去的日子</h3>
+            <p>寫過日記的日子，月曆上會出現當天的照片，點一下就能回頭看。「動態回顧」還能看看昨天、去年的今天發生了什麼。每天可以寫一篇。</p>
+          </div>
+          <figure class="step-visual">
+            <div class="calendar-zoom">
+              <img src="images/system01/diary-calendar.jpg" width="722" height="1482" loading="lazy" alt="聲影日記的月曆放大圖：2026 年 11 月，寫過日記的日子上有圓形的照片縮圖">
+            </div>
+          </figure>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ③ 分享給親友：淺綠底，三張截圖 -->
+    <section class="diary-section share-section" id="share" aria-labelledby="share-title">
+      <div class="share-inner">
+        <div class="section-head reveal">
+          <p class="section-kicker">親友這一端</p>
+          <h2 id="share-title">分享給親友，一個連結就好</h2>
+          <p>想不想分享，由長輩自己決定。分享後，可以用 LINE、Facebook 或複製連結傳給家人和朋友。親友<strong>不用下載 App、不用註冊</strong>，點開連結填個暱稱，就能看日記、留言加油。</p>
+        </div>
+
+        <!-- 手機版：三張卡片可以左右滑動；tabindex 讓鍵盤也能捲動 -->
+        <ol class="share-flow reveal" tabindex="0" aria-label="分享流程的三個畫面，可以左右捲動">
+          <li class="share-card">
+            <figure>
+              <img class="phone-shot phone-shot-wall" src="images/system01/diary-wall.jpg" width="722" height="1460" loading="lazy" alt="動態牆：上方有搜尋欄與日期選單，下面是一則分享的日記，展開後可以看到女兒、老同學、小孫子的三則留言，以及回覆欄和刪除貼文按鈕">
+            </figure>
+            <h3><span class="share-step" aria-hidden="true">1</span>分享到動態牆</h3>
+            <p>分享過的日記都集中在這裡，可以搜尋、選日期，看看每則收到的留言，也能回覆或刪除。</p>
+          </li>
+          <li class="share-card">
+            <figure>
+              <div class="browser-frame">
+                <img src="images/system01/diary-share-page.jpg" width="778" height="1708" loading="lazy" alt="親友分享頁：牛肉麵照片上飄著親友的彈幕留言，下方是日記標題「跟孫子吃牛肉麵」、內文與 hashtag；最下面有建議用語「好溫馨！」「看起來好棒！」「下次也帶我去！」，以及留言欄、麥克風與發送按鈕">
+              </div>
+            </figure>
+            <h3><span class="share-step" aria-hidden="true">2</span>親友點開連結</h3>
+            <p>用瀏覽器就能看。可以打字留言，或錄一段 10 秒內的語音加油；不知道說什麼時，點一句建議用語照著唸就好。</p>
+          </li>
+          <li class="share-card">
+            <figure>
+              <img class="phone-shot phone-shot-notification" src="images/system01/diary-notification.jpg" width="894" height="1834" loading="lazy" alt="最新通知頁：三則通知，分別是小孫子、老同學、女兒在你的日記留言了，並顯示幾分鐘前">
+            </figure>
+            <h3><span class="share-step" aria-hidden="true">3</span>長輩收到通知</h3>
+            <p>親友一留言，長輩就會收到提醒，點一下就能打開那則日記。語音加油可以直接播放，也能按「轉文字」看內容。</p>
+          </li>
+        </ol>
+
+        <ul class="share-points reveal">
+          <li><span class="material-symbols-outlined" aria-hidden="true">badge</span>只填暱稱，瀏覽器會記住</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">subtitles</span>其他人的留言以彈幕飄過照片，可以關閉</li>
+          <li><span class="material-symbols-outlined" aria-hidden="true">link_off</span>連結失效時，頁面會說明這則分享已關閉</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ④ 設計理念：大小不一的卡片拼在一起 -->
+    <section class="diary-section" id="ideas" aria-labelledby="ideas-title">
+      <div class="section-head reveal">
+        <p class="section-kicker">為什麼這樣設計</p>
+        <h2 id="ideas-title">設計理念</h2>
+      </div>
+
+      <ul class="idea-grid">
+        <li class="idea-card idea-wide reveal">
+          <span class="material-symbols-outlined idea-icon" aria-hidden="true">photo_camera</span>
+          <h3>對著照片說話，比填問卷自然</h3>
+          <p>照片本身就是話題。長輩只是在分享生活，不會覺得自己在被檢查。這些日常紀錄，也會成為儀表板「語言」面向的參考：後端用 Whisper 把語音轉成文字，再整理流暢度、資訊量、句子組織、命名與語意，不需要另外做語言練習題。分析結果只作為日常參考，不是診斷。</p>
+        </li>
+        <li class="idea-card reveal">
+          <span class="material-symbols-outlined idea-icon" aria-hidden="true">spa</span>
+          <h3>沒有壓力</h3>
+          <p>問題可以跳過，不用聊滿四段，每天寫一篇就好。小助手的用語經過檢查，不會出現疾病、診斷或退化等字眼。</p>
+        </li>
+        <li class="idea-card reveal">
+          <span class="material-symbols-outlined idea-icon" aria-hidden="true">visibility</span>
+          <h3>長輩看得懂</h3>
+          <p>日記可以朗讀出來，時間寫成「晚上 8:00」這類熟悉的說法，親友留言也有建議用語可以點選。</p>
+        </li>
+        <li class="idea-card reveal">
+          <span class="material-symbols-outlined idea-icon" aria-hidden="true">lock</span>
+          <h3>隱私由長輩掌握</h3>
+          <p>要不要分享自己決定。連結使用隨機代碼、可以隨時關閉；分享頁只顯示照片、標題、內文和 hashtag，不顯示語音原文與分析結果。</p>
+        </li>
+        <li class="idea-card idea-accent reveal">
+          <span class="material-symbols-outlined idea-icon" aria-hidden="true">link</span>
+          <h3>為什麼用分享連結，不做家屬 App？</h3>
+          <p>家人不一定願意再下載一個 App、註冊帳號。長輩把連結傳到家人的 LINE 群組，點開就能看、能留言，參與的門檻低很多。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ⑤ 流程圖：預設收起來，想看細節再點開 -->
+    <section class="diary-section" id="flow" aria-labelledby="flow-title">
+      <div class="section-head reveal">
+        <p class="section-kicker">給想看細節的您</p>
+        <h2 id="flow-title">系統流程圖</h2>
+        <p>點一下標題就能展開；圖比較大，可以按「開啟原圖」放大看。</p>
+      </div>
+
+      <div class="flow-list reveal">
+        <details class="flow-item">
+          <summary>
+            <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+            聲影日記流程圖
+          </summary>
+          <figure>
+            <img src="images/system01/flow-diary.png" width="3180" height="3960" loading="lazy" alt="聲影日記流程圖：從相簿選擇照片後錄音描述；錄音未達 15 秒會提示再多說一些。上傳後由 Whisper 轉成文字，若還沒滿四輪也沒選擇生成日記，AI 會提出延伸問題，長輩可回答或跳過。接著 AI 生成標題、內文與 hashtag，進入可朗讀、存成圖片的日記完成頁並存入聲影日記，最後選擇是否分享到動態牆">
+            <figcaption><a href="images/system01/flow-diary.png" target="_blank" rel="noopener">開啟原圖（另開分頁）</a></figcaption>
+          </figure>
+        </details>
+        <details class="flow-item">
+          <summary>
+            <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+            動態牆與親友分享流程圖
+          </summary>
+          <figure>
+            <img src="images/system01/flow-share.png" width="2130" height="4500" loading="lazy" alt="動態牆與親友分享流程圖：長者把日記分享到動態牆，系統產生專屬分享連結，以 LINE、Facebook 或複製連結傳給親友。親友打開連結，若連結失效會顯示分享已失效；有效時，瀏覽器沒記住暱稱就先填寫暱稱，再檢視照片、標題、內文與 hashtag。親友留言後系統建立通知，長者點選通知開啟貼文，並在動態牆回覆留言">
+            <figcaption><a href="images/system01/flow-share.png" target="_blank" rel="noopener">開啟原圖（另開分頁）</a></figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <!-- 小助手頭像的 SVG，上面的聊天泡泡用 <use> 重複使用 -->
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="robot-face" viewBox="0 0 100 100">
+        <g stroke="#f2f5f4" stroke-linecap="round">
+          <path d="M50 13V22" stroke-width="3"/>
+          <path d="M30 72 24 88M70 70 82 56" stroke-width="7"/>
+        </g>
+        <g fill="#8fe3c8">
+          <circle cx="50" cy="11" r="4"/>
+          <rect x="16" y="35" width="7" height="15" rx="3"/>
+          <rect x="77" y="35" width="7" height="15" rx="3"/>
+        </g>
+        <g fill="#f2f5f4">
+          <rect x="21" y="21" width="58" height="42" rx="15"/>
+          <rect x="33" y="66" width="34" height="28" rx="12"/>
+        </g>
+        <circle cx="50" cy="78" r="4.5" fill="#8fe3c8"/>
+        <rect x="28" y="29" width="44" height="26" rx="11" fill="#1f2d2a"/>
+        <path d="M36 42A5 4.5 0 0 1 46 42M54 42A5 4.5 0 0 1 64 42M56.2 47.8A7 4 0 0 1 43.8 47.8" fill="none" stroke="#5ce1e6" stroke-width="3.2" stroke-linecap="round"/>
+      </symbol>
+    </svg>
   </main>
 
   <!-- 全站 footer：內容在 js/partials/footer.js -->
