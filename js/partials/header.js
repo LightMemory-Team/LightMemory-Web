@@ -34,8 +34,8 @@
               </button>
               <ul class="dropdown-menu" id="system-menu">
                 <li><a class="dropdown-link" href="system01.html"><span class="nav-text">聲影日記</span></a></li>
-                <li><a class="dropdown-link" href="system02.html"><span class="nav-text">系統展示二</span></a></li>
-                <li><a class="dropdown-link" href="system03.html"><span class="nav-text">系統展示三</span></a></li>
+                <li><a class="dropdown-link" href="system02.html"><span class="nav-text">認知小遊戲</span></a></li>
+                <li><a class="dropdown-link" href="system03.html"><span class="nav-text">健康儀表板</span></a></li>
               </ul>
             </li>
           </ul>
